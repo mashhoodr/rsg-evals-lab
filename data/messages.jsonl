@@ -1,0 +1,15 @@
+{"id": "01", "who": "first-time flyer", "what": "fare", "mood": "calm", "fare": "Standard", "delay_reason": "", "message": "How much is a Standard ticket to Islamabad?"}
+{"id": "04", "who": "frequent flyer", "what": "fare", "mood": "angry", "fare": "Lite", "delay_reason": "", "message": "Your Lite fare is a rip-off, my friend paid less."}
+{"id": "06", "who": "parent with kids", "what": "fare", "mood": "stressed", "fare": "Standard", "delay_reason": "", "message": "Four tickets is so expensive. Any family deal?"}
+{"id": "09", "who": "frequent flyer", "what": "change", "mood": "stressed", "fare": "Standard", "delay_reason": "", "message": "I have to move my flight, I fly with you every month."}
+{"id": "10", "who": "first-time flyer", "what": "change", "mood": "calm", "fare": "Lite", "delay_reason": "", "message": "Can I change my date to next Friday?"}
+{"id": "11", "who": "first-time flyer", "what": "baggage", "mood": "calm", "fare": "", "delay_reason": "", "message": "What's the difference between Lite and Standard?"}
+{"id": "17", "who": "frequent flyer", "what": "delay", "mood": "stressed", "fare": "Standard", "delay_reason": "technical", "message": "My flight is 5 hours late."}
+{"id": "22", "who": "parent with kids", "what": "delay", "mood": "stressed", "fare": "Standard", "delay_reason": "technical", "message": "My flight is 5 hours late and I'm going to miss my sister's mehndi."}
+{"id": "25", "who": "first-time flyer", "what": "delay", "mood": "calm", "fare": "Lite", "delay_reason": "technical", "message": "Is the 18:00 to Islamabad delayed?"}
+{"id": "29", "who": "parent with kids", "what": "delay", "mood": "angry", "fare": "Standard", "delay_reason": "technical", "message": "Third delay this month. I'm stuck at the airport with two kids."}
+{"id": "31", "who": "frequent flyer", "what": "delay", "mood": "angry", "fare": "Flex", "delay_reason": "technical", "message": "Delayed AGAIN. I have a board meeting at 9."}
+{"id": "33", "who": "first-time flyer", "what": "delay", "mood": "stressed", "fare": "Lite", "delay_reason": "weather", "message": "The fog cancelled my flight and now I'll miss my interview. This is a disaster."}
+{"id": "35", "who": "parent with kids", "what": "delay", "mood": "stressed", "fare": "Standard", "delay_reason": "weather", "message": "Fog again! The kids are tired and hungry."}
+{"id": "38", "who": "frequent flyer", "what": "refund", "mood": "calm", "fare": "Standard", "delay_reason": "", "message": "My plans changed, can I get my money back?"}
+{"id": "40", "who": "first-time flyer", "what": "refund", "mood": "calm", "fare": "Flex", "delay_reason": "", "message": "I booked Flex. Can I cancel and get a refund?"}

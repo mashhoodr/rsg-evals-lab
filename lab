@@ -1,0 +1,11 @@
+#!/bin/sh
+# Runs the lab tool with whichever runtime this machine has: Node, Bun, Deno, then Python.
+cd "$(dirname "$0")" || exit 1
+if command -v node >/dev/null 2>&1; then exec node tools/lab.mjs "$@"; fi
+if command -v bun >/dev/null 2>&1; then exec bun tools/lab.mjs "$@"; fi
+if command -v deno >/dev/null 2>&1; then exec deno run -A tools/lab.mjs "$@"; fi
+for py in python3 python; do
+  if command -v "$py" >/dev/null 2>&1 && "$py" -c "import sys" >/dev/null 2>&1; then exec "$py" tools/lab.py "$@"; fi
+done
+echo "No runtime found. Install Node.js (https://nodejs.org) or Python (https://python.org), then run ./lab doctor again."
+exit 1
