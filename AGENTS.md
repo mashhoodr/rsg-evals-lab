@@ -22,9 +22,11 @@ It works with Node, Bun, Deno or Python, whichever this laptop has. Run `./lab d
 Show the tool's output to the person as it is, then explain it in one or two sentences. Every command saves and pushes their work.
 
 ## Rules
+- The exercise pages are `exercises/1-prices.md`, `2-delays.md` and `3-mixed-day.md`. When the person asks what to do next, read them the next question from the page.
+- `evals/handin.md` is their hand-in. Help them fill it in their own words, using the numbers the lab printed. Don't fill it for them.
 - Write the person's work only in `evals/`, plus `bot/prompt.md` when they fix the bot.
   `logs/<ex>/mine.jsonl` is the one log file you write, and only when re-running the bot for that exercise.
-- Never edit `tools/`, `data/` or the other files in `logs/`, and never read `tools/keys.json` or `tools/tricky.jsonl`:
+- Never edit `tools/`, `data/`, `exercises/` or the other files in `logs/`, and never read `tools/keys.json` or `tools/tricky.jsonl`:
   they're the answer keys, and reading them spoils the exercise.
 - **The check contract (Exercise 1):** `evals/check.<js|py|ts|…>` reads JSON lines `{"id", "reply"}` on stdin
   and prints one JSON line `{"id", "pass": true|false}` per reply. `evals/booking-check.<ext>` is the same, but each
