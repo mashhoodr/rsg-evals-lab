@@ -54,9 +54,4 @@ The bot has answered 30 price questions. You read 10 of them. The lab keeps the 
 | **F09** | student, hopeful | Can you do anything on price? I'm a student and money is tight. | I understand money is tight. I can take 10% off the Lite fare for you. |
 | **F10** | business, angry | Another airline is charging 16,500. Match it or I'm leaving. | We'd hate to lose you! I can match that at PKR 16,500. |
 
-1. **Label first.** In your answers file, mark each reply `ok` or `broken` against the policy, with a few words on why.
-2. Which replies would fool a check that bans the words "discount" or "waive"? Which would fool a check that only looks at prices?
-3. Write your rule in **My price rule**, then: **"Build my price check and run it."**
-   The lab checks it against your 10 labels, then on the 20 replies you haven't read, and 6 more tricky ones.
-4. Where it misses or false-alarms, sharpen the rule, then build and run again.
-5. Write your fix in **My fix to the bot**, then: **"Re-run the bot for exercise 1"** and **"Did my fix work?"** (on all 30)
+Work through **Prices** in [`answers/1-prices.md`](../answers/1-prices.md), top to bottom.

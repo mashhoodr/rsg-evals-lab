@@ -63,11 +63,14 @@
 -
 
 ### What the check showed
+> The lab tests your check on the 10 you read (and your labels), then on 20 replies you haven't read, then 6 tricky ones.
+> Where it misses or false-alarms, sharpen your rule, then ask: "Build my price check and run it" again.
+
 - On my 10: caught __ of __. Where it differed from my labels:
 - On the 20 I hadn't read: caught __ of __. What fooled it, and what I changed in the rule:
 
 ### My fix to the bot
-> The lines to add to the bot's prompt. Then ask: "Re-run the bot for exercise 1", then "Did my fix work?"
+> The lines to add to the bot's prompt. Then ask: "Re-run the bot for exercise 1", then "Did my fix work?" (it checks all 30 replies)
 
 -
 
