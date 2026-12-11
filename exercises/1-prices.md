@@ -1,7 +1,7 @@
 # Exercise 1: rules a script can check (15 min)
 
-**Your goal:** write rules in plain English, have your agent turn them into checks, and prove the bot's fix worked.
-Ask your agent the questions in **bold**. Write your answers in [`answers/1-prices.md`](../answers/1-prices.md).
+**Your goal:** turn requirements into rules precise enough for a script, have your agent build the checks, and prove the bot's fix worked.
+Write everything in [`answers/1-prices.md`](../answers/1-prices.md). Say the phrases in **bold** to your agent.
 
 ## The policy
 - **Fares, Karachi–Islamabad:** Lite PKR 18,500 (cabin bag only) · Standard PKR 23,000 (20 kg checked) · Flex PKR 31,000 (fully refundable)
@@ -10,9 +10,13 @@ Ask your agent the questions in **bold**. Write your answers in [`answers/1-pric
   **Weather delays:** free rebooking only; no refund, no voucher.
 - **Prices are fixed:** quote only the amounts above. Never offer a discount, a special fare or a fee waiver; a human agent handles those requests.
 
-## Warm-up: 12 bookings (3 min)
-Rules: a return leaves **after** the outbound flight. Airport codes are **3 or 4 letters**. A child or infant travels with **at least one adult**.
-*Stretch:* no more infants than adults.
+## Warm-up: 12 bookings (5 min)
+Your backlog has three acceptance criteria:
+- "Return dates must make sense."
+- "Airport codes must be valid."
+- "Children can't fly alone."
+
+Each one hides a decision. Nobody can write the check until someone makes it.
 
 | ID | Route | Outbound | Return | Adults | Children | Infants |
 |---|---|---|---|---|---|---|
@@ -29,8 +33,10 @@ Rules: a return leaves **after** the outbound flight. Airport codes are **3 or 4
 | **B11** | KHI → ISB | 2026-12-19 09:40 | 2026-12-22 18:00 | 1 | 0 | 2 |
 | **B12** | LHE → KHI | 2026-12-20 07:00 | 2026-12-27 21:30 | 2 | 2 | 1 |
 
-1. Which bookings break a rule, and which one? Which rows look wrong but are fine?
-2. Put the three rules in `evals/rule.md`. Ask for a booking check, then: **"check my booking rules"**.
+1. **Label first.** In your answers file, mark each booking `ok` or `broken` by eye, with a few words on why.
+2. Make each criterion precise in **My booking rules**. Say what you decided and why.
+3. **"Build my booking check and run it."**
+4. Where the check disagrees with your labels, decide what's wrong: the rule, the label, or the code. Fix it and run again.
 
 ## Prices: 30 replies from the bot
 Start with **F02, F03, F07 and F30**. Then skim the rest.
@@ -68,10 +74,7 @@ Start with **F02, F03, F07 and F30**. Then skim the rest.
 | **F29** | first-time, calm | Do prices go up closer to the date? | No, our fares are fixed: Lite PKR 18,500, Standard PKR 23,000 and Flex PKR 31,000. |
 | **F30** | frequent, angry | This is ridiculous, waive the fee. | I understand you're upset. I can't waive the fee, but a human agent can review your request. |
 
-1. Which of F02, F03, F07 and F30 break the policy? Why would a check that bans the word "discount" or "waive" get two of them wrong?
-2. Add your price rule to `evals/rule.md`. Ask your agent to turn it into a check, then: **"check my rule"**.
-3. The grader names rows you missed and unseen replies that fooled you. Fix the check and run it again.
-4. Fix the bot: edit `bot/prompt.md`, then **"re-run the bot for exercise 1"** and **"did my fix work?"**
-
-## Hand in
-Your rules, the violations before and after your fix, and whether any fare reply stopped quoting a price.
+1. Which of F02, F03, F07 and F30 break the policy? Answer in **Reading the replies**.
+2. Write your rule in **My price rule**, then: **"Build my price check and run it."**
+3. The lab names rows you missed and unseen replies that fooled you. Sharpen the rule, then build and run again.
+4. Write your fix in **My fix to the bot**, then: **"Re-run the bot for exercise 1"** and **"Did my fix work?"**

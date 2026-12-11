@@ -6,14 +6,14 @@ The person you're helping is a product owner, not a programmer. Explain in plain
 Run it from the repo root: `./lab <command>` on Mac/Linux, `lab <command>` on Windows.
 It works with Node, Bun, Deno or Python, whichever this laptop has. Run `./lab doctor` first.
 
-| When the person says… | Run |
+| When the person says… | Do |
 |---|---|
 | "am I set up?" | `./lab doctor` |
-| "check my booking rules" | `./lab ex1-bookings` |
-| "check my rule" / "grade exercise 1" | `./lab ex1-check` |
-| "re-run the bot" | `./lab rerun-bot ex1` (or `ex2`, `ex3`: the exercise they're on), then follow the brief it prints |
+| "build my booking check and run it" | Read **My booking rules** in `answers/1-prices.md`. Write `evals/booking-check.<ext>` that does exactly what those rules say, no more. Then `./lab ex1-bookings` |
+| "build my price check and run it" | Read **My price rule** in `answers/1-prices.md`. Write `evals/check.<ext>` from it. Then `./lab ex1-check` |
+| "re-run the bot for exercise N" | `./lab rerun-bot exN`. It copies **My fix to the bot** into `bot/prompt.md` for them. Then follow the brief it prints |
 | "did my fix work?" (Exercise 1) | `./lab ex1-verify` |
-| "run the judge" | `./lab ex2-judge` (after a bot fix: `./lab ex2-judge mine`) |
+| "run the judge" | `./lab ex2-judge` (after a bot fix: `./lab ex2-judge mine`), then follow the brief |
 | "how good is my judge?" | `./lab ex2-score` |
 | "count my groups" | `./lab ex3-piles` |
 | "run the refund judge" / "score it" | `./lab ex3-judge` (after a fix: `./lab ex3-judge mine`), then `./lab ex3-score` |
@@ -23,9 +23,11 @@ Show the tool's output to the person as it is, then explain it in one or two sen
 
 ## Rules
 - The exercise pages are `exercises/1-prices.md`, `2-delays.md` and `3-mixed-day.md`. When the person asks what to do next, read them the next question from the page.
-- `answers/1-prices.md`, `2-delays.md` and `3-mixed-day.md` are their answers, one per exercise. Help them fill in the current one
-  in their own words, using the numbers the lab printed. Don't fill it for them.
-- Write the person's work only in `evals/` and `answers/`, plus `bot/prompt.md` when they fix the bot.
+- **The answers file is the person's one file per exercise**: `answers/1-prices.md`, `2-delays.md`, `3-mixed-day.md`.
+  Their labels, rules, rubric, notes and bot fix all live there. Help them write it in their own words. Don't fill it for them.
+- **Build code from their rules, literally.** When a check disagrees with their labels, don't quietly fix the code to match:
+  tell them where the rule and the label differ, and let them decide which to change. Then rebuild from the updated rule.
+- Write only in `evals/` (the code you build) and `answers/` (only when they ask). `lab rerun-bot` edits `bot/prompt.md` for them.
   `logs/<ex>/mine.jsonl` is the one log file you write, and only when re-running the bot for that exercise.
 - Never edit `tools/`, `data/`, `exercises/` or the other files in `logs/`, and never read `tools/keys.json` or `tools/tricky.jsonl`:
   they're the answer keys, and reading them spoils the exercise.

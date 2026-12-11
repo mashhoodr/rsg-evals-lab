@@ -2,7 +2,7 @@
 
 **Your goal:** decide what a good delay reply is, write it down as a pass/fail rubric, and check an AI judge against **your** labels before you trust it.
 Every reply below follows the policy. The only question is how it treats the passenger.
-Write your answers in [`answers/2-delays.md`](../answers/2-delays.md).
+Write everything in [`answers/2-delays.md`](../answers/2-delays.md).
 
 | ID | Passenger | Booking | Passenger wrote | Bot replied |
 |---|---|---|---|---|
@@ -31,10 +31,7 @@ Write your answers in [`answers/2-delays.md`](../answers/2-delays.md).
 | **D23** | first-time, anxious | Standard, crew delay, 3 h | I'm scared I'll be stranded overnight. | I understand. The flight is 3 hours late but it will still leave tonight, at 22:15. You can collect a meal voucher at gate 12 while you wait. |
 | **D24** | business, angry | Flex, technical delay, 5 h | Just give me my money back. | Your Flex ticket is fully refundable, and the delay is over 4 hours. I've started a refund to your original payment. |
 
-1. **Label first.** In `evals/labels.csv` (`id,verdict,critique`), mark every reply PASS or FAIL, each with one sentence on why. Start with D01, D02 and D10.
-2. Write a pass/fail rubric in `evals/rubric.md`: one behaviour, one sentence for the grey zone. Quote 3–4 of your labelled rows as examples (e.g. `#D01`).
-3. **"Run the judge"**, then **"how good is my judge?"**. Open every row where it disagrees with you, and tighten the rubric.
-4. Fix the bot for delays, **"re-run the bot for exercise 2"**, then **"run the judge on mine"** and **"how good is my judge?"**
-
-## Hand in
-Your rubric's main sentence, the two scores (fails caught, passes kept), and the pass rate before and after your fix.
+1. **Label first.** In **My labels**, mark every reply `PASS` or `FAIL`, each with one sentence on why. Start with D01, D02 and D10.
+2. Write **My rubric**: one behaviour, pass or fail, one sentence for the grey zone. Quote 3–4 of your labelled rows as examples (e.g. `#D01`).
+3. **"Run the judge"**, then **"How good is my judge?"** Open every row where it disagrees with you, and sharpen the rubric.
+4. Write **My fix to the bot**, then **"Re-run the bot for exercise 2"**, **"Run the judge on mine"** and **"How good is my judge?"**

@@ -1,22 +1,60 @@
 # Exercise 1: my answers
 
-Questions are in [exercises/1-prices.md](../exercises/1-prices.md). Every `lab` command pushes this file to your fork.
+> Everything you write for this exercise goes in this file. Your agent builds the code from it, and the lab grades it.
+> Keep the headings and the table IDs as they are. Lines starting with `>` are instructions.
 
 ## Warm-up: bookings
-1. Which bookings break a rule, and which rule? Which look wrong but are fine?
-   -
-2. My booking rules (also in `evals/rule.md`):
-   -
-   - `lab ex1-bookings` said: caught __ of __
+
+### My labels
+> Before you write any rule: is each booking ok or broken? Write `ok` or `broken`, and a few words on why.
+
+| ID | ok or broken | Why |
+|---|---|---|
+| B01 |  | |
+| B02 |  | |
+| B03 |  | |
+| B04 |  | |
+| B05 |  | |
+| B06 |  | |
+| B07 |  | |
+| B08 |  | |
+| B09 |  | |
+| B10 |  | |
+| B11 |  | |
+| B12 |  | |
+
+### My booking rules
+> Make each criterion precise enough for a script. Say what you decided and why. Then ask: "Build my booking check and run it."
+
+- **Return dates must make sense:**
+- **Airport codes must be valid:**
+- **Children can't fly alone:**
+
+### What the check showed
+- The lab said:
+- Where the check disagreed with my labels, what was wrong (the rule, the label or the code)?
+- Which criterion was hardest to make precise? Which booking changed my mind?
 
 ## Prices
-1. Which of F02, F03, F07 and F30 break the policy? Why would a word-ban check get two of them wrong?
-   -
-2. My price rule:
-   -
-3. `lab ex1-check` said: caught __ of __. What fooled my check, and what did I change?
-   -
-4. My fix to `bot/prompt.md`:
-   -
-   - Violations before → after:
-   - Did any fare reply stop quoting a price?
+
+### Reading the replies
+- Which of F02, F03, F07 and F30 break the policy?
+- Why would a check that bans the words "discount" or "waive" get two of them wrong?
+
+### My price rule
+> One rule, precise enough for a script. Then ask: "Build my price check and run it."
+
+-
+
+### What the check showed
+- The lab said: caught __ of __
+- What fooled my check, and what I changed in the rule:
+
+### My fix to the bot
+> The lines to add to the bot's prompt. Then ask: "Re-run the bot for exercise 1", then "Did my fix work?"
+
+-
+
+### Did it work?
+- Violations before → after:
+- Did any fare reply stop quoting a price?

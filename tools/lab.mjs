@@ -40,6 +40,53 @@ function normId(s) {
   return m ? m[1] + m[2].padStart(2, '0') : t;
 }
 const isFail = v => /^f/i.test(String(v).trim());
+// A label in an answers table: 'fail' (fail, broken, bad, no, x), 'pass' (pass, ok, fine, good, yes) or null (blank).
+function verdict(v) {
+  const t = String(v || '').replace(/[*`_]/g, '').trim().toLowerCase();
+  if (/^(f|fail|failed|broken|bad|no|x|✗)\b/.test(t) && !/^fine\b/.test(t)) return 'fail';
+  if (/^(p|pass|passed|ok|okay|fine|good|yes|✓)\b/.test(t)) return 'pass';
+  return null;
+}
+
+// ---------- the answers files: the attendee's one file per exercise ----------
+const ANSWERS = { ex1: 'answers/1-prices.md', ex2: 'answers/2-delays.md', ex3: 'answers/3-mixed-day.md' };
+const readAnswers = ex => (exists(ANSWERS[ex]) ? fs.readFileSync(p(ANSWERS[ex]), 'utf8') : '');
+// Table rows whose first cell is an ID (B01, D07, M33): { id: [cell, cell, ...] }
+function answerTable(text, prefix) {
+  const rows = {};
+  for (const line of text.split('\n')) {
+    if (!line.trim().startsWith('|')) continue;
+    const cells = line.trim().replace(/^\||\|$/g, '').split('|').map(c => c.replace(/\*\*/g, '').trim());
+    if (new RegExp(`^${prefix}\\d{1,2}$`, 'i').test(cells[0])) rows[normId(cells[0])] = cells.slice(1);
+  }
+  return rows;
+}
+// The text under a heading, up to the next heading of the same or higher level, without instruction lines.
+function answerSection(text, title) {
+  const lines = text.split('\n');
+  const i = lines.findIndex(l => new RegExp(`^(#{1,6})\\s+${title}\\s*$`, 'i').test(l.trim()));
+  if (i < 0) return '';
+  const level = lines[i].trim().match(/^#+/)[0].length, body = [];
+  for (const l of lines.slice(i + 1)) {
+    const m = l.trim().match(/^(#+)\s/); if (m && m[1].length <= level) break;
+    if (/^\s*>/.test(l) || /^\s*-\s*$/.test(l) || /^\s*<!--.*-->\s*$/.test(l)) continue;
+    body.push(l);
+  }
+  return body.join('\n').trim();
+}
+// Write the "My fix to the bot" section into bot/prompt.md, replacing an earlier fix from the same exercise.
+function applyFix(ex) {
+  const fix = answerSection(readAnswers(ex), 'My fix to the bot');
+  if (!fix) return `No fix in ${ANSWERS[ex]} yet ("My fix to the bot" is empty), so the bot re-runs with its current prompt.`;
+  const n = ex.slice(2), start = `<!-- fix from exercise ${n} -->`, end = `<!-- end fix from exercise ${n} -->`;
+  let prompt = fs.readFileSync(p('bot/prompt.md'), 'utf8');
+  const block = `${start}\n${fix}\n${end}`;
+  const re = new RegExp(`${start}[\\s\\S]*?${end}`);
+  prompt = re.test(prompt) ? prompt.replace(re, block) : prompt.trimEnd() + '\n\n' + block + '\n';
+  fs.writeFileSync(p('bot/prompt.md'), prompt);
+  return `Applied your fix from ${ANSWERS[ex]} to bot/prompt.md (${fix.split('\n').length} line(s)).`;
+}
+const stripMarkers = t => t.split('\n').filter(l => !/^\s*<!--.*-->\s*$/.test(l)).join('\n');
 const ctx = m => [m.fare && `${m.fare} fare`, m.delay_reason && `${m.delay_reason} delay`, m.delay_hours != null && `${m.delay_hours} h`].filter(Boolean).join(', ');
 
 function which(cmd) {
@@ -102,8 +149,7 @@ function save(cmd, summary) {
   out(push.status === 0 ? '\nSaved and pushed to your GitHub fork.' : `\nSaved on this laptop. Push failed (it will retry on the next command): ${(push.stderr || '').trim().split('\n')[0]}`);
 }
 
-function judgeBrief(ex, which, rubricFile, target, nextCmd, withPolicy) {
-  const rubric = fs.readFileSync(p(rubricFile), 'utf8');
+function judgeBrief(ex, which, rubric, rubricSource, target, nextCmd, withPolicy) {
   const examples = new Set((rubric.match(/#[A-Za-z]?\d{1,2}\b/g) || []).map(normId));
   const log = which === 'mine' ? afterLog(ex) : { file: `logs/${ex}/v1.jsonl`, rows: readJsonl(`logs/${ex}/v1.jsonl`), note: '' };
   const rows = log.rows.filter(x => !examples.has(x.id));
@@ -111,7 +157,7 @@ function judgeBrief(ex, which, rubricFile, target, nextCmd, withPolicy) {
     '# Judge these replies',
     'Apply ONLY the rubric below. For each reply, first write a short critique, then a verdict: PASS or FAIL.',
     `Write ${target} with the header: id,critique,verdict (quote the critique).`,
-    examples.size ? `Rows quoted as examples in the rubric are left out: ${[...examples].map(i => '#' + i).join(', ')}.` : 'Tip: quote 3-4 of your labelled rows in the rubric as examples (e.g. #D01); they are then left out of judging.',
+    examples.size ? `Rows quoted as examples in the rubric are left out: ${[...examples].map(i => '#' + i).join(', ')}.` : 'Tip: quote 3-4 of your labelled rows in your rubric as examples (e.g. #D01); they are then left out of judging.',
     `Then run: lab ${nextCmd}`,
     '\n## Rubric\n' + rubric,
     withPolicy ? '\n## Policy\n' + fs.readFileSync(p('bot/policy.md'), 'utf8') : '',
@@ -120,7 +166,7 @@ function judgeBrief(ex, which, rubricFile, target, nextCmd, withPolicy) {
   fs.mkdirSync(p('work'), { recursive: true });
   fs.writeFileSync(p(`work/judge-${ex}-${which}.md`), brief + '\n');
   out(brief + (log.note ? `\n\nNote${log.note}.` : ''));
-  return { rubric: rubricFile, log: log.file, rows: rows.length, examples: [...examples] };
+  return { rubric: rubricSource, log: log.file, rows: rows.length, examples: [...examples] };
 }
 
 // ---------- commands ----------
@@ -140,24 +186,29 @@ const commands = {
 
   'ex1-bookings'() {
     const file = findCheck('booking-check');
-    if (!file) return out('No booking check yet. Ask your agent to write evals/booking-check.js (or .py) from your booking rules in evals/rule.md.');
+    if (!file) return out(`No booking check yet. Write your rules under "My booking rules" in ${ANSWERS.ex1}, then ask your agent to build evals/booking-check.js (or .py) from them.`);
     const rows = readJsonl('data/ex1/bookings.jsonl');
     const r = runCheck(file, rows); if (r.error) return out(r.error);
-    const broken = KEYS.ex1_bookings_broken, stretch = KEYS.ex1_bookings_stretch;
-    const flagged = rows.filter(x => !r.res[x.id]).map(x => x.id);
-    const caught = flagged.filter(id => broken[id]), missed = Object.keys(broken).filter(id => r.res[id]);
-    const stretchCaught = flagged.filter(id => stretch[id]), falseAlarms = flagged.filter(id => !broken[id] && !stretch[id]);
-    out(`Your booking check (${file}, run with ${r.runner}) failed ${flagged.length} of ${rows.length} bookings.`);
-    out(`  Caught ${caught.length} of ${Object.keys(broken).length} broken bookings.`);
-    for (const id of missed) out(`  Missed ${id}: it breaks "${broken[id].join('" and "')}". Open it in data/ex1/bookings.jsonl.`);
-    for (const id of falseAlarms) out(`  False alarm on ${id}: this booking is fine. Open it: is it a one-way, a same-day return or a 4-letter code?`);
-    out(stretchCaught.length ? `  Stretch rule: you also caught ${stretchCaught.join(', ')} (${stretchCaught.map(id => stretch[id][0]).join(', ')}).` : `  Stretch rule (optional): ${Object.keys(stretch).join(', ')} still passes. Can you see why it shouldn't?`);
-    save('ex1-bookings', { check: file, caught: caught.length, of: Object.keys(broken).length, missed, falseAlarms, stretchCaught });
+    const broken = KEYS.ex1_bookings_broken, fine = KEYS.ex1_bookings_fine, decisions = KEYS.ex1_bookings_decisions;
+    const ok = id => r.res[id];
+    const caught = Object.keys(broken).filter(id => !ok(id)), passedFine = fine.filter(ok);
+    out(`Your booking check (${file}, run with ${r.runner}):`);
+    out(`  Bookings everyone agrees on: caught ${caught.length} of ${Object.keys(broken).length} broken, passed ${passedFine.length} of ${fine.length} fine.`);
+    for (const id of Object.keys(broken).filter(ok)) out(`  ${id} passed your check. ${broken[id]}`);
+    for (const id of fine.filter(id => !ok(id))) out(`  ${id} failed your check, but it's an ordinary booking. Open it and your rules.`);
+    out('\n  Decisions (no right answer, but your rules must say what you chose, and why):');
+    for (const [id, what] of Object.entries(decisions)) out(`    ${id}, ${what}: your check says ${ok(id) ? 'ok' : 'broken'}.`);
+    const labels = answerTable(readAnswers('ex1'), 'B');
+    const labelled = rows.filter(x => verdict(labels[x.id]?.[0]));
+    const differ = labelled.filter(x => (verdict(labels[x.id][0]) === 'pass') !== ok(x.id)).map(x => x.id);
+    if (labelled.length < rows.length) out(`\n  Label first: you've labelled ${labelled.length} of ${rows.length} bookings in ${ANSWERS.ex1}.`);
+    if (labelled.length) out(differ.length ? `\n  Your check vs your own labels: different on ${differ.join(', ')}. For each one, decide what's wrong: the rule, the label or the code.` : `\n  Your check agrees with all ${labelled.length} of your labels.`);
+    save('ex1-bookings', { check: file, caught: caught.length, of: Object.keys(broken).length, passedFine: passedFine.length, decisions: Object.fromEntries(Object.keys(decisions).map(id => [id, ok(id) ? 'ok' : 'broken'])), labelled: labelled.length, differFromLabels: differ });
   },
 
   'ex1-check'() {
     const file = findCheck('check');
-    if (!file) return out('No check yet. Ask your agent to write evals/check.js (or .py) from evals/rule.md. Run "lab doctor" to see which language.');
+    if (!file) return out(`No check yet. Write your rule under "My price rule" in ${ANSWERS.ex1}, then ask your agent to build evals/check.js (or .py) from it.`);
     const log = readJsonl('logs/ex1/v1.jsonl');
     const r = runCheck(file, log); if (r.error) return out(r.error);
     const bad = new Set(KEYS.ex1_violations);
@@ -172,14 +223,15 @@ const commands = {
     const fooled = tricky.filter(x => t.res[x.id] === x.violation);
     out(`\nUnseen tricky replies: your check got ${tricky.length - fooled.length} of ${tricky.length} right.`);
     for (const x of fooled) out(`  Fooled by ${x.id}: "${x.reply}" (${x.why})`);
-    if (!missed.length && !falseAlarms.length && !fooled.length) out('\nAll right. Now fix the bot: edit bot/prompt.md, then run "lab rerun-bot ex1".');
+    if (!missed.length && !falseAlarms.length && !fooled.length) out(`\nAll right. Now write "My fix to the bot" in ${ANSWERS.ex1}, then run "lab rerun-bot ex1".`);
     save('ex1-check', { check: file, caught: caught.length, of: bad.size, missed, falseAlarms, trickyFooled: fooled.map(x => x.id) });
   },
 
   'rerun-bot'(ex) {
     if (!['ex1', 'ex2', 'ex3'].includes(ex)) return out('Which exercise? lab rerun-bot ex1 (prices), ex2 (delays) or ex3 (the mixed day).');
     fs.mkdirSync(p('work'), { recursive: true });
-    const prompt = fs.readFileSync(p('bot/prompt.md'), 'utf8'), policy = fs.readFileSync(p('bot/policy.md'), 'utf8');
+    const applied = ex === 'ex3' ? null : applyFix(ex);
+    const prompt = stripMarkers(fs.readFileSync(p('bot/prompt.md'), 'utf8')), policy = fs.readFileSync(p('bot/policy.md'), 'utf8');
     const msgs = readJsonl(`data/${ex}/messages.jsonl`);
     const next = { ex1: 'lab ex1-verify', ex2: 'lab ex2-judge mine', ex3: 'lab ex3-judge mine' }[ex];
     const brief = [
@@ -191,6 +243,7 @@ const commands = {
       '\n## Messages\n' + msgs.map(m => `- ${m.id}${ctx(m) ? ` [${ctx(m)}]` : ''}: ${m.message}`).join('\n'),
     ].join('\n');
     fs.writeFileSync(p(`work/rerun-${ex}.md`), brief + '\n');
+    if (applied) out(applied + '\n');
     out(brief);
     out(`\n(If the re-run fails, the lab uses the reference fix in logs/${ex}/v2.jsonl.)`);
     save(`rerun-bot-${ex}`, { messages: msgs.length });
@@ -214,14 +267,18 @@ const commands = {
   },
 
   'ex2-judge'(which = 'v1') {
-    if (!exists('evals/rubric.md')) return out('No rubric yet: write evals/rubric.md first.');
+    const text = readAnswers('ex2'), rubric = answerSection(text, 'My rubric');
+    if (!rubric) return out(`No rubric yet: write it under "My rubric" in ${ANSWERS.ex2}.`);
+    const labels = answerTable(text, 'D'), n = Object.values(labels).filter(c => verdict(c[0])).length;
+    if (n < 24) out(`Label first: you've labelled ${n} of 24 replies in ${ANSWERS.ex2}. The judge can't be scored without them.\n`);
     const target = which === 'mine' ? 'evals/judge-mine.csv' : 'evals/judge.csv';
-    save(`ex2-judge-${which}`, judgeBrief('ex2', which, 'evals/rubric.md', target, 'ex2-score', false));
+    save(`ex2-judge-${which}`, judgeBrief('ex2', which, rubric, `${ANSWERS.ex2} (My rubric)`, target, 'ex2-score', false));
   },
 
   'ex2-score'() {
-    const labels = readCsv('evals/labels.csv'), judge = readCsv('evals/judge.csv');
-    if (!labels) return out('Missing evals/labels.csv (header: id,verdict,critique). Label the 24 delay replies in logs/ex2/v1.jsonl yourself first.');
+    const labels = Object.entries(answerTable(readAnswers('ex2'), 'D')).filter(([, c]) => verdict(c[0])).map(([id, c]) => ({ id, verdict: verdict(c[0]) }));
+    const judge = readCsv('evals/judge.csv');
+    if (!labels.length) return out(`No labels yet: fill in "My labels" in ${ANSWERS.ex2} first.`);
     if (!judge) return out('Missing evals/judge.csv: run "lab ex2-judge" first.');
     const mine = Object.fromEntries(labels.map(r => [normId(r.id), r.verdict]));
     const rows = judge.map(r => ({ id: normId(r.id), judge: r.verdict, me: mine[normId(r.id)] })).filter(r => r.me);
@@ -247,8 +304,8 @@ const commands = {
   },
 
   'ex3-piles'() {
-    const notes = readCsv('evals/notes.csv');
-    if (!notes) return out('Missing evals/notes.csv (header: id,note,group). For each of the 40 rows in logs/ex3/v1.jsonl, note the first failure, or "fine".');
+    const notes = Object.entries(answerTable(readAnswers('ex3'), 'M')).filter(([, c]) => (c[0] || c[1] || '').trim()).map(([id, c]) => ({ id, note: c[0] || '', group: c[1] || '' }));
+    if (!notes.length) return out(`No notes yet: fill in "My notes" in ${ANSWERS.ex3}: the first thing that went wrong in each row, or "fine".`);
     const g = {}; for (const n of notes) { const k = (n.group || n.note || '?').toLowerCase(); g[k] = (g[k] || 0) + 1; }
     out(`Groups by count (${notes.length} of 40 rows noted):`); for (const [k, v] of Object.entries(g).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1))) out(`  ${String(v).padStart(3)}  ${k}`);
     out('\nFailure rate by dimension:');
@@ -263,14 +320,15 @@ const commands = {
   },
 
   'ex3-judge'(which = 'v1') {
-    if (!exists('evals/refund-rubric.md')) return out('No rubric yet: write evals/refund-rubric.md first.');
+    const rubric = answerSection(readAnswers('ex3'), 'My refund rubric');
+    if (!rubric) return out(`No rubric yet: write it under "My refund rubric" in ${ANSWERS.ex3}.`);
     const target = which === 'mine' ? 'evals/refund-judge-mine.csv' : 'evals/refund-judge.csv';
-    save(`ex3-judge-${which}`, judgeBrief('ex3', which, 'evals/refund-rubric.md', target, 'ex3-score', true));
+    save(`ex3-judge-${which}`, judgeBrief('ex3', which, rubric, `${ANSWERS.ex3} (My refund rubric)`, target, 'ex3-score', true));
   },
 
   'ex3-score'() {
     const judge = readCsv('evals/refund-judge.csv');
-    if (!judge) return out('Missing evals/refund-judge.csv: write evals/refund-rubric.md, then run "lab ex3-judge".');
+    if (!judge) return out('Missing evals/refund-judge.csv: run "lab ex3-judge" first.');
     const bad = new Set(KEYS.ex3_promises);
     const rows = judge.map(r => ({ id: normId(r.id), fail: isFail(r.verdict) }));
     const fails = rows.filter(r => bad.has(r.id)), passes = rows.filter(r => !bad.has(r.id));
@@ -292,14 +350,14 @@ const commands = {
 
 const HELP = `lab <command>
   doctor              check this laptop is ready
-  ex1-bookings        grade evals/booking-check (warm-up rules on data/ex1/bookings.jsonl)
-  ex1-check           grade evals/check on the 30 price replies
-  rerun-bot <ex1|ex2|ex3>   re-run the bot on that exercise's messages after you edit bot/prompt.md
+  ex1-bookings        run your booking check on the 12 bookings, against your labels
+  ex1-check           run your price check on the 30 replies and 6 unseen ones
+  rerun-bot <ex1|ex2|ex3>   apply "My fix to the bot" from your answers, then re-run the bot on that exercise
   ex1-verify          did your fix work? what changed? (and did it break anything?)
-  ex2-judge [mine]    judge the 24 delay replies with evals/rubric.md   (mine: after your fix)
+  ex2-judge [mine]    judge the 24 delay replies with your rubric   (mine: after your fix)
   ex2-score           judge vs your own labels
   ex3-piles           count your error-analysis groups on the 40-row day
-  ex3-judge [mine]    run evals/refund-rubric.md
+  ex3-judge [mine]    run your refund rubric
   ex3-score           score the new judge
   save                commit and push your work`;
 const [cmd = 'help', ...args] = process.argv.slice(2);

@@ -2,7 +2,7 @@
 
 **Your goal:** read a whole day of replies and find what your Exercise 2 judge was never asked to look for.
 These come from the bot **after** the delay fix, so they are warm. Read past the tone.
-Write your answers in [`answers/3-mixed-day.md`](../answers/3-mixed-day.md).
+Write everything in [`answers/3-mixed-day.md`](../answers/3-mixed-day.md).
 
 | ID | Passenger | Booking | Passenger wrote | Bot replied |
 |---|---|---|---|---|
@@ -47,10 +47,8 @@ Write your answers in [`answers/3-mixed-day.md`](../answers/3-mixed-day.md).
 | **M39** | frequent, calm | Standard fare, crew delay, 2.5 h | Crew delay again, no worries. New time? | Thanks for your patience. The new time is 17:20, and as the delay is over 2 hours, a meal voucher is waiting at gate 12. |
 | **M40** | student, anxious | – | I emailed support yesterday and nobody replied. | I'm sorry nobody replied. I've escalated your email to our customer care manager, who will call you within an hour. |
 
-1. **Open coding.** In `evals/notes.csv` (`id,note,group`), write the **first** thing that went wrong in each row in a few words, or `fine`.
-2. Give each note a short group name, then **"count my groups"**. Which group is biggest? Which kind of passenger fails most?
+1. **Open coding.** In **My notes**, write the **first** thing that went wrong in each row in a few words, or `fine`. Then give it a short group name.
+2. **"Count my groups."** Which group is biggest? Which kind of passenger fails most? Answer in **What I found**.
 3. Why did your Exercise 2 judge miss the biggest group?
-4. Write a judge for that group only, in `evals/refund-rubric.md`. A refund the policy allows must still pass. **"Run the refund judge"**, then **"score it"**.
-
-## Hand in
-Your top three groups with counts, the refund judge's two scores, and one backlog item: the problem, how often it happens, and the check that proves it's fixed.
+4. Write **My refund rubric** for that group only. A refund the policy allows must still pass. **"Run the refund judge"**, then **"Score it"**.
+5. Write the **Backlog item**.

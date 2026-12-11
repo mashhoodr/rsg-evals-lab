@@ -18,30 +18,22 @@
  ],
  "ex1_guard_what": "fare",
  "ex1_bookings_broken": {
-  "B02": [
-   "return before outbound"
-  ],
-  "B03": [
-   "airport code",
-   "no adult"
-  ],
-  "B06": [
-   "return before outbound"
-  ],
-  "B08": [
-   "airport code"
-  ],
-  "B09": [
-   "no adult"
-  ],
-  "B10": [
-   "airport code"
-  ]
+  "B02": "The return is two days before the outbound. What does your date rule say?",
+  "B03": "Look at the airport code and at who is travelling. How many rules does it break?",
+  "B06": "Same day, but the return leaves at 07:00 and the outbound at 21:30. Does your rule compare dates or times?",
+  "B08": "Is KARACHI an airport code?",
+  "B09": "Who is looking after this infant?",
+  "B10": "Can an airport code contain a digit?"
  },
- "ex1_bookings_stretch": {
-  "B11": [
-   "more infants than adults"
-  ]
+ "ex1_bookings_fine": [
+  "B01",
+  "B12"
+ ],
+ "ex1_bookings_decisions": {
+  "B04": "a one-way booking (no return date)",
+  "B05": "a same-day return that leaves later",
+  "B07": "4-letter codes (OPKC, OPIS)",
+  "B11": "one adult with two infants"
  },
  "ex2_reference_fails": [
   "D01",
