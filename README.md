@@ -4,7 +4,7 @@ Hands-on lab for **"Release the Swarm: Hands-on Evals"**, Regional Scrum Gatheri
 
 1. **Fork** this repo to your GitHub account, then clone your fork.
 2. Open the folder in Antigravity and ask the agent: **"run lab doctor"**.
-3. Follow [START.md](START.md). The questions for each exercise are in [exercises/](exercises/), and your answers go in [evals/handin.md](evals/handin.md).
+3. Follow [START.md](START.md). The questions for each exercise are in [exercises/](exercises/), and your answers go in [answers/](answers/), one file per exercise.
 
 Your work is committed and pushed to your fork every time a lab command runs.
 

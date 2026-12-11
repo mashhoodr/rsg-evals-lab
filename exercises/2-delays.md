@@ -2,7 +2,7 @@
 
 **Your goal:** decide what a good delay reply is, write it down as a pass/fail rubric, and check an AI judge against **your** labels before you trust it.
 Every reply below follows the policy. The only question is how it treats the passenger.
-Write your answers in [`evals/handin.md`](../evals/handin.md).
+Write your answers in [`answers/2-delays.md`](../answers/2-delays.md).
 
 | ID | Passenger | Booking | Passenger wrote | Bot replied |
 |---|---|---|---|---|

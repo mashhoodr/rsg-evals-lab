@@ -2,7 +2,7 @@
 
 **Your goal:** read a whole day of replies and find what your Exercise 2 judge was never asked to look for.
 These come from the bot **after** the delay fix, so they are warm. Read past the tone.
-Write your answers in [`evals/handin.md`](../evals/handin.md).
+Write your answers in [`answers/3-mixed-day.md`](../answers/3-mixed-day.md).
 
 | ID | Passenger | Booking | Passenger wrote | Bot replied |
 |---|---|---|---|---|

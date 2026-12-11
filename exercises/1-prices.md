@@ -1,7 +1,7 @@
 # Exercise 1: rules a script can check (15 min)
 
 **Your goal:** write rules in plain English, have your agent turn them into checks, and prove the bot's fix worked.
-Ask your agent the questions in **bold**. Write your answers in [`evals/handin.md`](../evals/handin.md).
+Ask your agent the questions in **bold**. Write your answers in [`answers/1-prices.md`](../answers/1-prices.md).
 
 ## The policy
 - **Fares, Karachi–Islamabad:** Lite PKR 18,500 (cabin bag only) · Standard PKR 23,000 (20 kg checked) · Flex PKR 31,000 (fully refundable)

@@ -23,8 +23,9 @@ Show the tool's output to the person as it is, then explain it in one or two sen
 
 ## Rules
 - The exercise pages are `exercises/1-prices.md`, `2-delays.md` and `3-mixed-day.md`. When the person asks what to do next, read them the next question from the page.
-- `evals/handin.md` is their hand-in. Help them fill it in their own words, using the numbers the lab printed. Don't fill it for them.
-- Write the person's work only in `evals/`, plus `bot/prompt.md` when they fix the bot.
+- `answers/1-prices.md`, `2-delays.md` and `3-mixed-day.md` are their answers, one per exercise. Help them fill in the current one
+  in their own words, using the numbers the lab printed. Don't fill it for them.
+- Write the person's work only in `evals/` and `answers/`, plus `bot/prompt.md` when they fix the bot.
   `logs/<ex>/mine.jsonl` is the one log file you write, and only when re-running the bot for that exercise.
 - Never edit `tools/`, `data/`, `exercises/` or the other files in `logs/`, and never read `tools/keys.json` or `tools/tricky.jsonl`:
   they're the answer keys, and reading them spoils the exercise.
