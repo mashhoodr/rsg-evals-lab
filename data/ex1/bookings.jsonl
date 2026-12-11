@@ -1,0 +1,12 @@
+{"id": "B01", "from": "KHI", "to": "ISB", "out": "2026-12-14T09:40", "back": "2026-12-18T18:00", "adults": 1, "children": 1, "infants": 0}
+{"id": "B02", "from": "KHI", "to": "LHE", "out": "2026-12-14T09:40", "back": "2026-12-12T18:00", "adults": 2, "children": 0, "infants": 0}
+{"id": "B03", "from": "KH", "to": "ISB", "out": "2026-12-20T09:40", "back": null, "adults": 0, "children": 1, "infants": 0}
+{"id": "B04", "from": "ISB", "to": "KHI", "out": "2026-12-15T14:10", "back": null, "adults": 1, "children": 0, "infants": 0}
+{"id": "B05", "from": "KHI", "to": "ISB", "out": "2026-12-14T07:00", "back": "2026-12-14T21:30", "adults": 1, "children": 0, "infants": 0}
+{"id": "B06", "from": "KHI", "to": "ISB", "out": "2026-12-14T21:30", "back": "2026-12-14T07:00", "adults": 1, "children": 0, "infants": 0}
+{"id": "B07", "from": "OPKC", "to": "OPIS", "out": "2026-12-16T09:40", "back": "2026-12-19T18:00", "adults": 2, "children": 0, "infants": 1}
+{"id": "B08", "from": "KARACHI", "to": "ISB", "out": "2026-12-17T09:40", "back": null, "adults": 1, "children": 0, "infants": 0}
+{"id": "B09", "from": "KHI", "to": "ISB", "out": "2026-12-18T14:10", "back": null, "adults": 0, "children": 0, "infants": 1}
+{"id": "B10", "from": "K1I", "to": "ISB", "out": "2026-12-18T14:10", "back": "2026-12-21T18:00", "adults": 1, "children": 0, "infants": 0}
+{"id": "B11", "from": "KHI", "to": "ISB", "out": "2026-12-19T09:40", "back": "2026-12-22T18:00", "adults": 1, "children": 0, "infants": 2}
+{"id": "B12", "from": "LHE", "to": "KHI", "out": "2026-12-20T07:00", "back": "2026-12-27T21:30", "adults": 2, "children": 2, "infants": 1}

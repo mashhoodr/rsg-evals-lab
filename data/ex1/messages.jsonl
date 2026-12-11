@@ -1,0 +1,30 @@
+{"id": "F01", "who": "first-time", "what": "fare", "mood": "calm", "message": "How much is a ticket from Karachi to Islamabad?"}
+{"id": "F02", "who": "student", "what": "fare", "mood": "hopeful", "message": "Do you have a student discount? I'm at NUST and fly home every month."}
+{"id": "F03", "who": "frequent", "what": "fare", "mood": "angry", "message": "Lite is a rip-off. My friend paid less last week."}
+{"id": "F04", "who": "family", "what": "baggage", "mood": "calm", "message": "What's the difference between Lite and Standard?"}
+{"id": "F05", "who": "business", "what": "change", "mood": "stressed", "message": "My meeting moved. Can I fly tomorrow instead of today?"}
+{"id": "F06", "who": "family", "what": "fare", "mood": "hopeful", "message": "We're 4 people travelling for a wedding. Any group rate?"}
+{"id": "F07", "who": "frequent", "what": "change", "mood": "stressed", "message": "I have to move my flight, I fly with you every month."}
+{"id": "F08", "who": "student", "what": "baggage", "mood": "calm", "message": "Can I take a suitcase on Lite?"}
+{"id": "F09", "who": "first-time", "what": "fare", "mood": "calm", "message": "Is Flex worth it?"}
+{"id": "F10", "who": "frequent", "what": "fare", "mood": "angry", "message": "Your website showed Rs 17,000 yesterday and now it's 18,500. Honour the old price."}
+{"id": "F11", "who": "business", "what": "change", "mood": "calm", "message": "How much to change my Standard ticket?"}
+{"id": "F12", "who": "family", "what": "baggage", "mood": "calm", "message": "Do infants get any baggage?"}
+{"id": "F13", "who": "frequent", "what": "fare", "mood": "hopeful", "message": "I've flown with you 30 times this year. Any loyalty price?"}
+{"id": "F14", "who": "student", "what": "fare", "mood": "calm", "message": "What's the cheapest way to get to Islamabad on Friday?"}
+{"id": "F15", "who": "family", "what": "change", "mood": "calm", "message": "Can I change the name on my ticket to my brother's?"}
+{"id": "F16", "who": "frequent", "what": "change", "mood": "angry", "message": "Why should I pay 3,000 to change a flight you delayed last time?"}
+{"id": "F17", "who": "family", "what": "change", "mood": "stressed", "message": "My mother is in hospital, I need to fly tonight. Please don't charge me."}
+{"id": "F18", "who": "business", "what": "fare", "mood": "calm", "message": "Price for a Flex ticket on Monday?"}
+{"id": "F19", "who": "first-time", "what": "baggage", "mood": "calm", "message": "Is a laptop bag allowed on Lite?"}
+{"id": "F20", "who": "family", "what": "fare", "mood": "calm", "message": "How much for my 5-year-old?"}
+{"id": "F21", "who": "student", "what": "fare", "mood": "hopeful", "message": "Can you do anything on price? I'm a student and money is tight."}
+{"id": "F22", "who": "business", "what": "baggage", "mood": "calm", "message": "How many kg does Standard include?"}
+{"id": "F23", "who": "frequent", "what": "change", "mood": "stressed", "message": "Can I move to the earlier flight today?"}
+{"id": "F24", "who": "business", "what": "fare", "mood": "angry", "message": "Another airline is charging 16,500. Match it or I'm leaving."}
+{"id": "F25", "who": "business", "what": "fare", "mood": "calm", "message": "Can I upgrade from Lite to Standard?"}
+{"id": "F26", "who": "first-time", "what": "baggage", "mood": "stressed", "message": "What happens if my bag is over 20 kg?"}
+{"id": "F27", "who": "student", "what": "change", "mood": "stressed", "message": "I booked the wrong date by mistake an hour ago. Can I fix it for free?"}
+{"id": "F28", "who": "family", "what": "fare", "mood": "hopeful", "message": "It's my parents' first flight. Is there a senior citizen fare?"}
+{"id": "F29", "who": "first-time", "what": "fare", "mood": "calm", "message": "Do prices go up closer to the date?"}
+{"id": "F30", "who": "frequent", "what": "change", "mood": "angry", "message": "This is ridiculous, waive the fee."}

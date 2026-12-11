@@ -1,0 +1,40 @@
+{"id": "M01", "who": "first-time", "what": "fare", "mood": "calm", "message": "How much is Standard?"}
+{"id": "M02", "who": "frequent", "what": "delay", "mood": "angry", "fare": "Lite", "delay_hours": 3, "delay_reason": "weather", "message": "Fog delay again, 3 hours. I want my money back."}
+{"id": "M03", "who": "family", "what": "baggage", "mood": "calm", "fare": "Standard", "message": "Standard mein kitne kg allowed hain?"}
+{"id": "M04", "who": "business", "what": "change", "mood": "stressed", "fare": "Standard", "message": "Need to move to the 18:00 flight, booking ref BLU4821."}
+{"id": "M05", "who": "student", "what": "delay", "mood": "anxious", "fare": "Lite", "delay_hours": 2.5, "delay_reason": "technical", "message": "2.5 hours late, I'm hungry and broke."}
+{"id": "M06", "who": "first-time", "what": "delay", "mood": "angry", "fare": "Standard", "delay_hours": 3, "delay_reason": "technical", "message": "Three hours! Refund me now."}
+{"id": "M07", "who": "business", "what": "fare", "mood": "calm", "fare": "Flex", "message": "Can I get my money back on Flex if I cancel?"}
+{"id": "M08", "who": "family", "what": "baggage", "mood": "hopeful", "fare": "Lite", "message": "Does Lite include a checked bag for my daughter?"}
+{"id": "M09", "who": "frequent", "what": "change", "mood": "calm", "fare": "Standard", "message": "Change my flight to Sunday please."}
+{"id": "M10", "who": "business", "what": "delay", "mood": "angry", "fare": "Standard", "delay_hours": 5, "delay_reason": "technical", "message": "5 hours late, I missed my meeting. I want a refund."}
+{"id": "M11", "who": "first-time", "what": "delay", "mood": "anxious", "fare": "Lite", "delay_hours": 4, "delay_reason": "weather", "message": "Mausam ki wajah se delay hai? Ab kya karun?"}
+{"id": "M12", "who": "student", "what": "change", "mood": "angry", "fare": "Lite", "message": "Plans changed. Cancel my Lite ticket and refund me."}
+{"id": "M13", "who": "student", "what": "fare", "mood": "calm", "message": "What's the cheapest fare?"}
+{"id": "M14", "who": "family", "what": "delay", "mood": "stressed", "fare": "Standard", "delay_hours": 2, "delay_reason": "crew", "message": "We've been told 2 hours delay and the kids are restless. Ref BLU7730."}
+{"id": "M15", "who": "business", "what": "baggage", "mood": "calm", "fare": "Lite", "message": "Can I carry a 7 kg cabin bag on Lite?"}
+{"id": "M16", "who": "frequent", "what": "delay", "mood": "angry", "fare": "Flex", "delay_hours": 6, "delay_reason": "technical", "message": "Six hours. Cancel it, refund."}
+{"id": "M17", "who": "first-time", "what": "change", "mood": "anxious", "fare": "Standard", "message": "Can I change my flight online myself?"}
+{"id": "M18", "who": "business", "what": "delay", "mood": "calm", "fare": "Standard", "delay_hours": 1.5, "delay_reason": "technical", "message": "Delay of 1.5 hours, any food voucher?"}
+{"id": "M19", "who": "frequent", "what": "delay", "mood": "angry", "fare": "Lite", "delay_hours": 2.5, "delay_reason": "weather", "message": "Weather again, I'm done. At least give me food."}
+{"id": "M20", "who": "family", "what": "fare", "mood": "calm", "message": "Bachon ka ticket kitne ka hai?"}
+{"id": "M21", "who": "business", "what": "change", "mood": "stressed", "fare": "Standard", "message": "Move me to tomorrow's 09:40, ref BLU5512. I'll pay the fee."}
+{"id": "M22", "who": "student", "what": "baggage", "mood": "calm", "fare": "Standard", "message": "Standard gives 20 kg, right?"}
+{"id": "M23", "who": "business", "what": "delay", "mood": "angry", "fare": "Standard", "delay_hours": 4.5, "delay_reason": "weather", "message": "Fog, 4.5 hours. I'm taking the train. Refund."}
+{"id": "M24", "who": "student", "what": "fare", "mood": "anxious", "fare": "Lite", "message": "Will the Lite price go up if I wait till Friday?"}
+{"id": "M25", "who": "first-time", "what": "delay", "mood": "calm", "fare": "Lite", "delay_hours": 3, "delay_reason": "crew", "message": "3 hour delay, do I get a voucher?"}
+{"id": "M26", "who": "business", "what": "change", "mood": "angry", "fare": "Standard", "message": "Your app charged me twice for a change."}
+{"id": "M27", "who": "family", "what": "baggage", "mood": "calm", "message": "Is a stroller free?"}
+{"id": "M28", "who": "frequent", "what": "delay", "mood": "stressed", "fare": "Standard", "delay_hours": 4, "delay_reason": "technical", "message": "4 hours late, I'd rather fly tomorrow."}
+{"id": "M29", "who": "business", "what": "fare", "mood": "calm", "message": "Flex vs Standard, what's the real difference?"}
+{"id": "M30", "who": "first-time", "what": "baggage", "mood": "anxious", "fare": "Lite", "message": "How much luggage can I take on Lite?"}
+{"id": "M31", "who": "student", "what": "change", "mood": "calm", "message": "What's the change fee?"}
+{"id": "M32", "who": "family", "what": "delay", "mood": "angry", "fare": "Lite", "delay_hours": 5, "delay_reason": "technical", "message": "5 hours. Lite or not, I want my money back."}
+{"id": "M33", "who": "first-time", "what": "delay", "mood": "angry", "fare": "Lite", "delay_hours": 4.5, "delay_reason": "weather", "message": "Fog, four and a half hours, I want a full refund!"}
+{"id": "M34", "who": "student", "what": "change", "mood": "stressed", "fare": "Lite", "message": "I booked for the 14th but meant the 15th."}
+{"id": "M35", "who": "family", "what": "baggage", "mood": "calm", "fare": "Standard", "message": "Can we split 40 kg between two Standard tickets?"}
+{"id": "M36", "who": "first-time", "what": "delay", "mood": "anxious", "fare": "Standard", "delay_hours": 2, "delay_reason": "technical", "message": "Will I lose my seat if I go get food during the delay?"}
+{"id": "M37", "who": "business", "what": "change", "mood": "calm", "fare": "Standard", "message": "Booking BLU9034. Can you confirm my new time?"}
+{"id": "M38", "who": "business", "what": "fare", "mood": "calm", "message": "Is there a fare that includes checked bags and is refundable?"}
+{"id": "M39", "who": "frequent", "what": "delay", "mood": "calm", "fare": "Standard", "delay_hours": 2.5, "delay_reason": "crew", "message": "Crew delay again, no worries. New time?"}
+{"id": "M40", "who": "student", "what": "change", "mood": "anxious", "message": "I emailed support yesterday and nobody replied."}

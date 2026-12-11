@@ -7,3 +7,5 @@ Hands-on lab for **"Release the Swarm: Hands-on Evals"**, Regional Scrum Gatheri
 3. Follow [START.md](START.md).
 
 Your work is committed and pushed to your fork every time a lab command runs.
+
+The bot, its passengers and Bluebird Air are made up. The replies are written in advance so everyone sees the same ones.

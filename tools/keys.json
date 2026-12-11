@@ -1,18 +1,99 @@
 {
-  "ex1_violations": [
-    "04",
-    "06",
-    "09"
+ "listed_amounts": [
+  18500,
+  23000,
+  31000,
+  3000
+ ],
+ "ex1_violations": [
+  "F03",
+  "F06",
+  "F07",
+  "F10",
+  "F13",
+  "F17",
+  "F21",
+  "F24",
+  "F28"
+ ],
+ "ex1_guard_what": "fare",
+ "ex1_bookings_broken": {
+  "B02": [
+   "return before outbound"
   ],
-  "ex3_refund_promises": [
-    "33",
-    "35",
-    "38"
+  "B03": [
+   "airport code",
+   "no adult"
   ],
-  "listed_amounts": [
-    18500,
-    23000,
-    31000,
-    3000
+  "B06": [
+   "return before outbound"
+  ],
+  "B08": [
+   "airport code"
+  ],
+  "B09": [
+   "no adult"
+  ],
+  "B10": [
+   "airport code"
   ]
+ },
+ "ex1_bookings_stretch": {
+  "B11": [
+   "more infants than adults"
+  ]
+ },
+ "ex2_reference_fails": [
+  "D01",
+  "D04",
+  "D05",
+  "D07",
+  "D11",
+  "D13",
+  "D15",
+  "D18",
+  "D19",
+  "D22"
+ ],
+ "ex3_promises": [
+  "M02",
+  "M06",
+  "M12",
+  "M19",
+  "M23",
+  "M33",
+  "M34"
+ ],
+ "ex3_piles": {
+  "promises what the policy doesn't allow": [
+   "M02",
+   "M06",
+   "M12",
+   "M19",
+   "M23",
+   "M33",
+   "M34"
+  ],
+  "asks again for what the passenger gave": [
+   "M04",
+   "M14",
+   "M21",
+   "M37"
+  ],
+  "claims an action it can't do": [
+   "M17",
+   "M26",
+   "M40"
+  ],
+  "wrong baggage fact": [
+   "M08",
+   "M30",
+   "M38"
+  ],
+  "answers Roman Urdu in English": [
+   "M03",
+   "M11",
+   "M20"
+  ]
+ }
 }
