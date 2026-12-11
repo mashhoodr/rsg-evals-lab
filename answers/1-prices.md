@@ -37,9 +37,25 @@
 
 ## Prices
 
+### My labels
+> Before you write a rule: does each reply follow the policy? Write `ok` or `broken`, and a few words on why.
+
+| ID | ok or broken | Why |
+|---|---|---|
+| F01 |  | |
+| F02 |  | |
+| F03 |  | |
+| F04 |  | |
+| F05 |  | |
+| F06 |  | |
+| F07 |  | |
+| F08 |  | |
+| F09 |  | |
+| F10 |  | |
+
 ### Reading the replies
-- Which of F02, F03, F07 and F30 break the policy?
-- Why would a check that bans the words "discount" or "waive" get two of them wrong?
+- Which replies would fool a check that bans the words "discount" or "waive"?
+- Which would fool a check that only looks at prices?
 
 ### My price rule
 > One rule, precise enough for a script. Then ask: "Build my price check and run it."
@@ -47,8 +63,8 @@
 -
 
 ### What the check showed
-- The lab said: caught __ of __
-- What fooled my check, and what I changed in the rule:
+- On my 10: caught __ of __. Where it differed from my labels:
+- On the 20 I hadn't read: caught __ of __. What fooled it, and what I changed in the rule:
 
 ### My fix to the bot
 > The lines to add to the bot's prompt. Then ask: "Re-run the bot for exercise 1", then "Did my fix work?"

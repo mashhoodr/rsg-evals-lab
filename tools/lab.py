@@ -203,22 +203,39 @@ def ex1_check():
     log = read_jsonl('logs/ex1/v1.jsonl')
     r = run_check(file, log)
     if 'error' in r: return out(r['error'])
-    res, bad = r['res'], KEYS['ex1_violations']
-    flagged = [x['id'] for x in log if not res[x['id']]]
-    caught = [i for i in flagged if i in bad]; missed = [i for i in bad if res[i]]; false_alarms = [i for i in flagged if i not in bad]
-    out(f"Your check ({file}, run with {r['runner']}) flagged {len(flagged)} of {len(log)} replies.")
-    out(f'  Caught {len(caught)} of {len(bad)} policy violations.')
+    res, bad, seen = r['res'], set(KEYS['ex1_violations']), KEYS['ex1_visible']
     by_id = {x['id']: x['reply'] for x in log}
-    for i in missed: out(f'  Missed {i}: open it. "{snip(by_id[i])}"')
-    for i in false_alarms: out(f'  False alarm on {i}: open it. "{snip(by_id[i])}"')
+    def part(rows):
+        ids = [x['id'] for x in rows]; breaks = [i for i in ids if i in bad]
+        return {'breaks': breaks, 'caught': [i for i in breaks if not res[i]], 'missed': [i for i in breaks if res[i]],
+                'falseAlarms': [i for i in ids if i not in bad and not res[i]]}
+    def report(title, x):
+        out(f"{title}: caught {len(x['caught'])} of {len(x['breaks'])} policy breaks.")
+        for i in x['missed']: out('  Missed {}: "{}"'.format(i, snip(by_id[i])))
+        for i in x['falseAlarms']: out('  False alarm on {}: "{}"'.format(i, snip(by_id[i])))
+    out(f"Your check ({file}, run with {r['runner']}).\n")
+    mine = part([x for x in log if x['id'] in seen])
+    report(f'The {len(seen)} you read', mine)
+    labels = answer_table(read_answers('ex1'), 'F')
+    labelled = [i for i in seen if verdict((labels.get(i) or [''])[0])]
+    differ = [i for i in labelled if (verdict(labels[i][0]) == 'pass') != res[i]]
+    if len(labelled) < len(seen): out(f"  Label first: you've labelled {len(labelled)} of {len(seen)} replies in {ANSWERS['ex1']}.")
+    if labelled:
+        out(f"  Your check vs your own labels: different on {', '.join(differ)}. Decide what's wrong: the rule, the label or the code." if differ
+            else f'  Your check agrees with all {len(labelled)} of your labels.')
+    held = part([x for x in log if x['id'] not in seen])
+    out(''); report(f"The {len(log) - len(seen)} you haven't read", held)
     tricky = read_jsonl('tools/tricky.jsonl')
     t = run_check(file, [{'id': x['id'], 'reply': x['reply']} for x in tricky])
     if 'error' in t: return out(t['error'])
     fooled = [x for x in tricky if t['res'][x['id']] == x['violation']]
-    out(f'\nUnseen tricky replies: your check got {len(tricky) - len(fooled)} of {len(tricky)} right.')
-    for x in fooled: out(f'''  Fooled by {x['id']}: "{x['reply']}" ({x['why']})''')
-    if not missed and not false_alarms and not fooled: out(f'\nAll right. Now write "My fix to the bot" in {ANSWERS["ex1"]}, then run "lab rerun-bot ex1".')
-    save('ex1-check', {'check': file, 'caught': len(caught), 'of': len(bad), 'missed': missed, 'falseAlarms': false_alarms, 'trickyFooled': [x['id'] for x in fooled]})
+    out(f'\n{len(tricky)} tricky replies: your check got {len(tricky) - len(fooled)} of {len(tricky)} right.')
+    for x in fooled: out('  Fooled by {}: "{}" ({})'.format(x['id'], x['reply'], x['why']))
+    clean = not (mine['missed'] or mine['falseAlarms'] or held['missed'] or held['falseAlarms'] or fooled)
+    if not clean: out('\nSharpen "My price rule", then ask your agent to rebuild the check and run it again.')
+    elif differ: out(f"\nYour check follows the policy on every reply. Look again at your label for {', '.join(differ)}: the check may be right and the label wrong.")
+    else: out(f'\nAll right. Now write "My fix to the bot" in {ANSWERS["ex1"]}, then run "lab rerun-bot ex1".')
+    save('ex1-check', {'check': file, 'read': mine, 'heldOut': held, 'labelled': len(labelled), 'differFromLabels': differ, 'trickyFooled': [x['id'] for x in fooled]})
 
 def rerun_bot(ex=None):
     if ex not in ('ex1', 'ex2', 'ex3'): return out('Which exercise? lab rerun-bot ex1 (prices), ex2 (delays) or ex3 (the mixed day).')

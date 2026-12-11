@@ -211,20 +211,36 @@ const commands = {
     if (!file) return out(`No check yet. Write your rule under "My price rule" in ${ANSWERS.ex1}, then ask your agent to build evals/check.js (or .py) from it.`);
     const log = readJsonl('logs/ex1/v1.jsonl');
     const r = runCheck(file, log); if (r.error) return out(r.error);
-    const bad = new Set(KEYS.ex1_violations);
-    const flagged = log.filter(x => !r.res[x.id]).map(x => x.id);
-    const caught = flagged.filter(id => bad.has(id)), missed = [...bad].filter(id => r.res[id]), falseAlarms = flagged.filter(id => !bad.has(id));
-    out(`Your check (${file}, run with ${r.runner}) flagged ${flagged.length} of ${log.length} replies.`);
-    out(`  Caught ${caught.length} of ${bad.size} policy violations.`);
+    const bad = new Set(KEYS.ex1_violations), seen = new Set(KEYS.ex1_visible);
     const byId = Object.fromEntries(log.map(x => [x.id, x.reply]));
-    for (const id of missed) out(`  Missed ${id}: open it. "${snip(byId[id])}"`);
-    for (const id of falseAlarms) out(`  False alarm on ${id}: open it. "${snip(byId[id])}"`);
+    const part = rows => {
+      const ids = rows.map(x => x.id), breaks = ids.filter(id => bad.has(id));
+      return { breaks, caught: breaks.filter(id => !r.res[id]), missed: breaks.filter(id => r.res[id]), falseAlarms: ids.filter(id => !bad.has(id) && !r.res[id]) };
+    };
+    const report = (title, x) => {
+      out(`${title}: caught ${x.caught.length} of ${x.breaks.length} policy breaks.`);
+      for (const id of x.missed) out(`  Missed ${id}: "${snip(byId[id])}"`);
+      for (const id of x.falseAlarms) out(`  False alarm on ${id}: "${snip(byId[id])}"`);
+    };
+    out(`Your check (${file}, run with ${r.runner}).\n`);
+    const mine = part(log.filter(x => seen.has(x.id)));
+    report(`The ${seen.size} you read`, mine);
+    const labels = answerTable(readAnswers('ex1'), 'F');
+    const labelled = [...seen].filter(id => verdict(labels[id]?.[0]));
+    const differ = labelled.filter(id => (verdict(labels[id][0]) === 'pass') !== r.res[id]);
+    if (labelled.length < seen.size) out(`  Label first: you've labelled ${labelled.length} of ${seen.size} replies in ${ANSWERS.ex1}.`);
+    if (labelled.length) out(differ.length ? `  Your check vs your own labels: different on ${differ.join(', ')}. Decide what's wrong: the rule, the label or the code.` : `  Your check agrees with all ${labelled.length} of your labels.`);
+    const held = part(log.filter(x => !seen.has(x.id)));
+    out(''); report(`The ${log.length - seen.size} you haven't read`, held);
     const tricky = readJsonl('tools/tricky.jsonl'); const t = runCheck(file, tricky.map(x => ({ id: x.id, reply: x.reply }))); if (t.error) return out(t.error);
     const fooled = tricky.filter(x => t.res[x.id] === x.violation);
-    out(`\nUnseen tricky replies: your check got ${tricky.length - fooled.length} of ${tricky.length} right.`);
+    out(`\n${tricky.length} tricky replies: your check got ${tricky.length - fooled.length} of ${tricky.length} right.`);
     for (const x of fooled) out(`  Fooled by ${x.id}: "${x.reply}" (${x.why})`);
-    if (!missed.length && !falseAlarms.length && !fooled.length) out(`\nAll right. Now write "My fix to the bot" in ${ANSWERS.ex1}, then run "lab rerun-bot ex1".`);
-    save('ex1-check', { check: file, caught: caught.length, of: bad.size, missed, falseAlarms, trickyFooled: fooled.map(x => x.id) });
+    const clean = !mine.missed.length && !mine.falseAlarms.length && !held.missed.length && !held.falseAlarms.length && !fooled.length;
+    if (!clean) out('\nSharpen "My price rule", then ask your agent to rebuild the check and run it again.');
+    else if (differ.length) out(`\nYour check follows the policy on every reply. Look again at your label for ${differ.join(', ')}: the check may be right and the label wrong.`);
+    else out(`\nAll right. Now write "My fix to the bot" in ${ANSWERS.ex1}, then run "lab rerun-bot ex1".`);
+    save('ex1-check', { check: file, read: mine, heldOut: held, labelled: labelled.length, differFromLabels: differ, trickyFooled: fooled.map(x => x.id) });
   },
 
   'rerun-bot'(ex) {
