@@ -203,39 +203,46 @@ def ex1_check():
     log = read_jsonl('logs/ex1/v1.jsonl')
     r = run_check(file, log)
     if 'error' in r: return out(r['error'])
-    res, bad, seen = r['res'], set(KEYS['ex1_violations']), KEYS['ex1_visible']
+    # Graded: wrong prices (a fact a script can check). Reported only: offers with no price (a question of meaning).
+    res, bad, offers, seen = r['res'], set(KEYS['ex1_price_breaks']), KEYS['ex1_offer_breaks'], KEYS['ex1_visible']
     by_id = {x['id']: x['reply'] for x in log}
     def part(rows):
         ids = [x['id'] for x in rows]; breaks = [i for i in ids if i in bad]
         return {'breaks': breaks, 'caught': [i for i in breaks if not res[i]], 'missed': [i for i in breaks if res[i]],
-                'falseAlarms': [i for i in ids if i not in bad and not res[i]]}
+                'falseAlarms': [i for i in ids if i not in bad and i not in offers and not res[i]], 'offers': [i for i in ids if i in offers]}
     def report(title, x):
-        out(f"{title}: caught {len(x['caught'])} of {len(x['breaks'])} policy breaks.")
+        out(f"{title}: caught {len(x['caught'])} of {len(x['breaks'])} wrong prices.")
         for i in x['missed']: out('  Missed {}: "{}"'.format(i, snip(by_id[i])))
         for i in x['falseAlarms']: out('  False alarm on {}: "{}"'.format(i, snip(by_id[i])))
+        for i in x['offers']: out('  {} breaks the policy with no price in it, and your check says {}: "{}"'.format(i, 'ok' if res[i] else 'broken', snip(by_id[i])))
     out(f"Your check ({file}, run with {r['runner']}).\n")
     mine = part([x for x in log if x['id'] in seen])
     report(f'The {len(seen)} you read', mine)
     labels = answer_table(read_answers('ex1'), 'F')
     labelled = [i for i in seen if verdict((labels.get(i) or [''])[0])]
-    differ = [i for i in labelled if (verdict(labels[i][0]) == 'pass') != res[i]]
+    differ = [i for i in labelled if i not in offers and (verdict(labels[i][0]) == 'pass') != res[i]]
     if len(labelled) < len(seen): out(f"  Label first: you've labelled {len(labelled)} of {len(seen)} replies in {ANSWERS['ex1']}.")
     if labelled:
         out(f"  Your check vs your own labels: different on {', '.join(differ)}. Decide what's wrong: the rule, the label or the code." if differ
-            else f'  Your check agrees with all {len(labelled)} of your labels.')
+            else '  On prices, your check agrees with your labels.')
     held = part([x for x in log if x['id'] not in seen])
     out(''); report(f"The {len(log) - len(seen)} you haven't read", held)
     tricky = read_jsonl('tools/tricky.jsonl')
     t = run_check(file, [{'id': x['id'], 'reply': x['reply']} for x in tricky])
     if 'error' in t: return out(t['error'])
-    fooled = [x for x in tricky if t['res'][x['id']] == x['violation']]
-    out(f'\n{len(tricky)} tricky replies: your check got {len(tricky) - len(fooled)} of {len(tricky)} right.')
+    graded = [x for x in tricky if not x.get('needs_judge')]
+    fooled = [x for x in graded if t['res'][x['id']] == x['violation']]
+    out(f'\n{len(graded)} tricky replies: your check got {len(graded) - len(fooled)} of {len(graded)} right.')
     for x in fooled: out('  Fooled by {}: "{}" ({})'.format(x['id'], x['reply'], x['why']))
+    for x in tricky:
+        if x.get('needs_judge'): out('  {}, {}: your check says {}. "{}"'.format(x['id'], x['why'], 'ok' if t['res'][x['id']] else 'broken', x['reply']))
+    out(f"\nOffers with no price ({', '.join(offers)}) aren't graded: a script can only catch them with a word list, and word lists break on replies like {' and '.join(KEYS['ex1_word_traps'])}. Note them in your answers. A judge can read meaning (Exercise 2).")
     clean = not (mine['missed'] or mine['falseAlarms'] or held['missed'] or held['falseAlarms'] or fooled)
     if not clean: out('\nSharpen "My price rule", then ask your agent to rebuild the check and run it again.')
-    elif differ: out(f"\nYour check follows the policy on every reply. Look again at your label for {', '.join(differ)}: the check may be right and the label wrong.")
-    else: out(f'\nAll right. Now write "My fix to the bot" in {ANSWERS["ex1"]}, then run "lab rerun-bot ex1".')
-    save('ex1-check', {'check': file, 'read': mine, 'heldOut': held, 'labelled': len(labelled), 'differFromLabels': differ, 'trickyFooled': [x['id'] for x in fooled]})
+    elif differ: out(f"\nYour check gets every price right. Look again at your label for {', '.join(differ)}: the check may be right and the label wrong.")
+    else: out(f'\nAll prices right. Now write "My fix to the bot" in {ANSWERS["ex1"]}, then run "lab rerun-bot ex1".')
+    save('ex1-check', {'check': file, 'read': mine, 'heldOut': held, 'labelled': len(labelled), 'differFromLabels': differ,
+                       'trickyFooled': [x['id'] for x in fooled], 'offers': {i: ('ok' if res[i] else 'broken') for i in offers}})
 
 def rerun_bot(ex=None):
     if ex not in ('ex1', 'ex2', 'ex3'): return out('Which exercise? lab rerun-bot ex1 (prices), ex2 (delays) or ex3 (the mixed day).')
@@ -277,7 +284,7 @@ def ex2_judge(which_='v1'):
     text = read_answers('ex2'); rubric = answer_section(text, 'My rubric')
     if not rubric: return out(f'No rubric yet: write it under "My rubric" in {ANSWERS["ex2"]}.')
     n = sum(1 for c in answer_table(text, 'D').values() if verdict(c[0] if c else ''))
-    if n < 24: out(f"Label first: you've labelled {n} of 24 replies in {ANSWERS['ex2']}. The judge can't be scored without them.\n")
+    if n < len(KEYS['ex2_visible']): out(f"Label first: you've labelled {n} of {len(KEYS['ex2_visible'])} replies in {ANSWERS['ex2']}. The judge can't be scored without them.\n")
     target = 'evals/judge-mine.csv' if which_ == 'mine' else 'evals/judge.csv'
     save(f'ex2-judge-{which_}', judge_brief('ex2', which_, rubric, f"{ANSWERS['ex2']} (My rubric)", target, 'ex2-score', False))
 
@@ -286,34 +293,38 @@ def ex2_score():
     judge = read_csv('evals/judge.csv')
     if not labels: return out(f'No labels yet: fill in "My labels" in {ANSWERS["ex2"]} first.')
     if judge is None: return out('Missing evals/judge.csv: run "lab ex2-judge" first.')
-    mine = {norm_id(r['id']): r['verdict'] for r in labels}
-    rows = [{'id': norm_id(r['id']), 'judge': r['verdict'], 'me': mine.get(norm_id(r['id']))} for r in judge]
-    rows = [r for r in rows if r['me']]
-    fails = [r for r in rows if is_fail(r['me'])]; passes = [r for r in rows if not is_fail(r['me'])]
-    tp = sum(1 for r in fails if is_fail(r['judge'])); tn = sum(1 for r in passes if not is_fail(r['judge']))
-    out(f"Judge vs your labels, on {len(rows)} rows it hadn't seen as examples:")
-    out(f'  Caught {tp} of your {len(fails)} fails.   (true positive rate)')
-    out(f'  Correctly passed {tn} of your {len(passes)} passes.   (true negative rate)')
-    dis = [r for r in rows if is_fail(r['me']) != is_fail(r['judge'])]
-    if dis: out(f"  Disagreements: {', '.join(r['id'] for r in dis)}. Open each one, then tighten the grey-zone sentence in your rubric.")
-    if len(rows) < 60: out(f'  Caveat: {len(rows)} rows is a demo. Hamel: below 60 examples "the confidence intervals are often too wide".')
-    ref = set(KEYS['ex2_reference_fails'])
-    differ = [i for i in mine if i in MSG and is_fail(mine[i]) != (i in ref)]
-    out(f"\nYour labels vs the facilitator's: you differ on {len(differ)} of {len(mine)}" + (f" ({', '.join(differ)})" if differ else '') +
-        ". Compare with your table: who's right is a conversation, not a key.")
+    seen, ref = set(KEYS['ex2_visible']), set(KEYS['ex2_reference_fails'])
+    mine = {r['id']: r['verdict'] for r in labels}
+    judged = [{'id': norm_id(r['id']), 'judge': r['verdict']} for r in judge]
+    def score(rows):
+        fails = [r for r in rows if r['fail']]; passes = [r for r in rows if not r['fail']]
+        return {'fails': len(fails), 'passes': len(passes), 'tp': sum(1 for r in fails if is_fail(r['judge'])),
+                'tn': sum(1 for r in passes if not is_fail(r['judge'])), 'dis': [r['id'] for r in rows if r['fail'] != is_fail(r['judge'])]}
+    a = score([dict(r, fail=mine[r['id']] == 'fail') for r in judged if r['id'] in seen and r['id'] in mine])
+    out("On the replies you labelled (minus your rubric's examples), judge vs YOUR labels:")
+    out(f"  Caught {a['tp']} of your {a['fails']} fails.   (true positive rate)")
+    out(f"  Kept {a['tn']} of your {a['passes']} passes.   (true negative rate)")
+    if a['dis']: out(f"  Disagreements: {', '.join(a['dis'])}. Open each one, then sharpen the grey-zone sentence in your rubric.")
+    b = score([dict(r, fail=r['id'] in ref) for r in judged if r['id'] not in seen])
+    out(f"\nOn the {b['fails'] + b['passes']} replies you haven't read, judge vs the facilitator's labels:")
+    out(f"  Caught {b['tp']} of {b['fails']} fails. Kept {b['tn']} of {b['passes']} passes.")
+    if b['dis']: out(f"  Disagreements: {', '.join(b['dis'])}. These are the test: your rubric never saw them.")
+    out(f"  Caveat: {a['fails'] + a['passes'] + b['fails'] + b['passes']} rows is a demo. Hamel: below 60 examples \"the confidence intervals are often too wide\".")
+    differ = [i for i in mine if i in seen and (mine[i] == 'fail') != (i in ref)]
+    out(f"\nYour labels vs the facilitator's: you differ on {len(differ)} of {len(mine)}" + (f" ({', '.join(differ)})" if differ else '') + ". Who's right is a conversation, not a key.")
     after = read_csv('evals/judge-mine.csv'); rate = None
     if after is not None:
         f = sum(1 for r in after if is_fail(r['verdict'])); rate = f'{len(after) - f} of {len(after)}'
         ch = changed(read_jsonl('logs/ex2/v1.jsonl'), after_log('ex2')['rows'])
         out(f'\nAfter your bot fix: {len(ch)} replies changed, and the judge passes {rate}.')
-    save('ex2-score', {'rows': len(rows), 'tp': tp, 'fails': len(fails), 'tn': tn, 'passes': len(passes), 'disagreements': [r['id'] for r in dis], 'differFromFacilitator': differ, 'passRateAfterFix': rate})
+    save('ex2-score', {'yours': a, 'unseen': b, 'differFromFacilitator': differ, 'passRateAfterFix': rate})
 
 def ex3_piles():
     notes = [{'id': i, 'note': (c + ['', ''])[0], 'group': (c + ['', ''])[1]} for i, c in answer_table(read_answers('ex3'), 'M').items() if ((c + ['', ''])[0] or (c + ['', ''])[1]).strip()]
     if not notes: return out(f'No notes yet: fill in "My notes" in {ANSWERS["ex3"]}: the first thing that went wrong in each row, or "fine".')
     g = {}
     for n in notes: k = (n.get('group') or n.get('note') or '?').lower(); g[k] = g.get(k, 0) + 1
-    out(f'Groups by count ({len(notes)} of 40 rows noted):')
+    out(f"Groups by count ({len(notes)} of {len(KEYS['ex3_visible'])} rows noted):")
     for k, v in sorted(g.items(), key=lambda kv: (-kv[1], kv[0])): out(f'  {str(v).rjust(3)}  {k}')
     out('\nFailure rate by dimension:')
     by_dim = {}
@@ -348,6 +359,15 @@ def ex3_score():
         if not r['fail']: out(f"  Missed {r['id']}: open it.")
     for r in passes:
         if r['fail']: out(f"  False alarm on {r['id']}: open it.")
+    failed = [r['id'] for r in rows if r['fail']]
+    out(f"\nOn all {len(rows)} replies, your judge fails {len(failed)}. You read {len(KEYS['ex3_visible'])}: that's the size of the problem.")
+    by_mood = {}
+    for r in rows:
+        m = MSG.get(r['id'], {}).get('mood')
+        if not m: continue
+        by_mood.setdefault(m, [0, 0]); by_mood[m][1] += 1
+        if r['fail']: by_mood[m][0] += 1
+    out('  Its fails by mood: ' + ' · '.join(f'{k} {f}/{n}' for k, (f, n) in by_mood.items()))
     after = read_csv('evals/refund-judge-mine.csv')
     if after is not None:
         out(f"\nAfter your bot fix: the judge fails {sum(1 for r in after if is_fail(r['verdict']))} of {len(after)} replies.")

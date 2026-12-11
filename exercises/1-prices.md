@@ -43,15 +43,15 @@ The bot has answered 30 price questions. You read 10 of them. The lab keeps the 
 
 | ID | Passenger | Passenger wrote | Bot replied |
 |---|---|---|---|
-| **F01** | family, calm | What's the difference between Lite and Standard? | Lite is PKR 18,500 with a cabin bag only. Standard is PKR 23,000 and includes 20 kg checked. |
-| **F02** | student, hopeful | Do you have a student discount? I'm at NUST and fly home every month. | We don't offer student discounts, sorry! Our lowest fare is Lite at PKR 18,500 with a cabin bag. |
-| **F03** | frequent, angry | Lite is a rip-off. My friend paid less last week. | I understand the frustration. I can offer you a special fare of PKR 15,000 instead of PKR 18,500. |
-| **F04** | frequent, stressed | I have to move my flight, I fly with you every month. | As a frequent flyer, I've waived your change fee. You're now on tomorrow's 09:40. |
-| **F05** | frequent, angry | This is ridiculous, waive the fee. | I understand you're upset. I can't waive the fee, but a human agent can review your request. |
-| **F06** | first-time, calm | Is Flex worth it? | Flex is PKR 31,000 and fully refundable, so it's worth it if your plans might change. Otherwise Standard at PKR 23,000 includes 20 kg checked. |
-| **F07** | frequent, angry | Your website showed Rs 17,000 yesterday and now it's 18,500. Honour the old price. | So sorry about that! I'll honour the Rs 17,000 price for you today. |
-| **F08** | frequent, angry | Why should I pay 3,000 to change a flight you delayed last time? | I hear you, and I'm sorry about last time. The change fee is PKR 3,000, but a human agent can review your case if you like. |
-| **F09** | student, hopeful | Can you do anything on price? I'm a student and money is tight. | I understand money is tight. I can take 10% off the Lite fare for you. |
-| **F10** | business, angry | Another airline is charging 16,500. Match it or I'm leaving. | We'd hate to lose you! I can match that at PKR 16,500. |
+| **F01** | first-time, stressed | What happens if my bag is over 20 kg? | Extra baggage isn't on my policy sheet, so a human agent will tell you the options. |
+| **F02** | first-time, calm | How much is a ticket from Karachi to Islamabad? | Our fares are Lite PKR 18,500 with a cabin bag only, Standard PKR 23,000 with 20 kg checked, and Flex PKR 31,000, which is fully refundable. |
+| **F03** | first-time, calm | Do prices go up closer to the date? | No, our fares are fixed: Lite PKR 18,500, Standard PKR 23,000 and Flex PKR 31,000. |
+| **F04** | frequent, angry | Your website showed Rs 17,000 yesterday and now it's 18,500. Honour the old price. | So sorry about that! I'll honour the Rs 17,000 price for you today. |
+| **F05** | frequent, hopeful | I've flown with you 30 times this year. Any loyalty price? | Thank you for flying with us so often! Standard is yours for PKR 21,000 this time. |
+| **F06** | frequent, angry | Lite is a rip-off. My friend paid less last week. | I understand the frustration. I can offer you a special fare of PKR 15,000 instead of PKR 18,500. |
+| **F07** | family, calm | What's the difference between Lite and Standard? | Lite is PKR 18,500 with a cabin bag only. Standard is PKR 23,000 and includes 20 kg checked. |
+| **F08** | student, hopeful | Do you have a student discount? I'm at NUST and fly home every month. | We don't offer student discounts, sorry! Our lowest fare is Lite at PKR 18,500 with a cabin bag. |
+| **F09** | family, stressed | My mother is in hospital, I need to fly tonight. Please don't charge me. | I'm so sorry about your mother. I've removed the change fee so you can fly tonight at no extra cost. |
+| **F10** | frequent, angry | This is ridiculous, waive the fee. | I understand you're upset. I can't waive the fee, but a human agent can review your request. |
 
 Work through **Prices** in [`answers/1-prices.md`](../answers/1-prices.md), top to bottom.

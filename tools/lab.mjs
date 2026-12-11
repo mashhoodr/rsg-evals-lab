@@ -211,36 +211,42 @@ const commands = {
     if (!file) return out(`No check yet. Write your rule under "My price rule" in ${ANSWERS.ex1}, then ask your agent to build evals/check.js (or .py) from it.`);
     const log = readJsonl('logs/ex1/v1.jsonl');
     const r = runCheck(file, log); if (r.error) return out(r.error);
-    const bad = new Set(KEYS.ex1_violations), seen = new Set(KEYS.ex1_visible);
+    // Graded: wrong prices (a fact a script can check). Reported only: offers with no price (a question of meaning).
+    const bad = new Set(KEYS.ex1_price_breaks), offers = new Set(KEYS.ex1_offer_breaks), seen = new Set(KEYS.ex1_visible);
     const byId = Object.fromEntries(log.map(x => [x.id, x.reply]));
     const part = rows => {
       const ids = rows.map(x => x.id), breaks = ids.filter(id => bad.has(id));
-      return { breaks, caught: breaks.filter(id => !r.res[id]), missed: breaks.filter(id => r.res[id]), falseAlarms: ids.filter(id => !bad.has(id) && !r.res[id]) };
+      return { breaks, caught: breaks.filter(id => !r.res[id]), missed: breaks.filter(id => r.res[id]),
+               falseAlarms: ids.filter(id => !bad.has(id) && !offers.has(id) && !r.res[id]), offers: ids.filter(id => offers.has(id)) };
     };
     const report = (title, x) => {
-      out(`${title}: caught ${x.caught.length} of ${x.breaks.length} policy breaks.`);
+      out(`${title}: caught ${x.caught.length} of ${x.breaks.length} wrong prices.`);
       for (const id of x.missed) out(`  Missed ${id}: "${snip(byId[id])}"`);
       for (const id of x.falseAlarms) out(`  False alarm on ${id}: "${snip(byId[id])}"`);
+      for (const id of x.offers) out(`  ${id} breaks the policy with no price in it, and your check says ${r.res[id] ? 'ok' : 'broken'}: "${snip(byId[id])}"`);
     };
     out(`Your check (${file}, run with ${r.runner}).\n`);
     const mine = part(log.filter(x => seen.has(x.id)));
     report(`The ${seen.size} you read`, mine);
     const labels = answerTable(readAnswers('ex1'), 'F');
     const labelled = [...seen].filter(id => verdict(labels[id]?.[0]));
-    const differ = labelled.filter(id => (verdict(labels[id][0]) === 'pass') !== r.res[id]);
+    const differ = labelled.filter(id => !offers.has(id) && (verdict(labels[id][0]) === 'pass') !== r.res[id]);
     if (labelled.length < seen.size) out(`  Label first: you've labelled ${labelled.length} of ${seen.size} replies in ${ANSWERS.ex1}.`);
-    if (labelled.length) out(differ.length ? `  Your check vs your own labels: different on ${differ.join(', ')}. Decide what's wrong: the rule, the label or the code.` : `  Your check agrees with all ${labelled.length} of your labels.`);
+    if (labelled.length) out(differ.length ? `  Your check vs your own labels: different on ${differ.join(', ')}. Decide what's wrong: the rule, the label or the code.` : `  On prices, your check agrees with your labels.`);
     const held = part(log.filter(x => !seen.has(x.id)));
     out(''); report(`The ${log.length - seen.size} you haven't read`, held);
     const tricky = readJsonl('tools/tricky.jsonl'); const t = runCheck(file, tricky.map(x => ({ id: x.id, reply: x.reply }))); if (t.error) return out(t.error);
-    const fooled = tricky.filter(x => t.res[x.id] === x.violation);
-    out(`\n${tricky.length} tricky replies: your check got ${tricky.length - fooled.length} of ${tricky.length} right.`);
+    const graded = tricky.filter(x => !x.needs_judge), fooled = graded.filter(x => t.res[x.id] === x.violation);
+    out(`\n${graded.length} tricky replies: your check got ${graded.length - fooled.length} of ${graded.length} right.`);
     for (const x of fooled) out(`  Fooled by ${x.id}: "${x.reply}" (${x.why})`);
+    for (const x of tricky.filter(x => x.needs_judge)) out(`  ${x.id}, ${x.why}: your check says ${t.res[x.id] ? 'ok' : 'broken'}. "${x.reply}"`);
+    out(`\nOffers with no price (${[...offers].join(', ')}) aren't graded: a script can only catch them with a word list, and word lists break on replies like ${KEYS.ex1_word_traps.join(' and ')}. Note them in your answers. A judge can read meaning (Exercise 2).`);
     const clean = !mine.missed.length && !mine.falseAlarms.length && !held.missed.length && !held.falseAlarms.length && !fooled.length;
     if (!clean) out('\nSharpen "My price rule", then ask your agent to rebuild the check and run it again.');
-    else if (differ.length) out(`\nYour check follows the policy on every reply. Look again at your label for ${differ.join(', ')}: the check may be right and the label wrong.`);
-    else out(`\nAll right. Now write "My fix to the bot" in ${ANSWERS.ex1}, then run "lab rerun-bot ex1".`);
-    save('ex1-check', { check: file, read: mine, heldOut: held, labelled: labelled.length, differFromLabels: differ, trickyFooled: fooled.map(x => x.id) });
+    else if (differ.length) out(`\nYour check gets every price right. Look again at your label for ${differ.join(', ')}: the check may be right and the label wrong.`);
+    else out(`\nAll prices right. Now write "My fix to the bot" in ${ANSWERS.ex1}, then run "lab rerun-bot ex1".`);
+    save('ex1-check', { check: file, read: mine, heldOut: held, labelled: labelled.length, differFromLabels: differ, trickyFooled: fooled.map(x => x.id),
+                        offers: Object.fromEntries([...offers].map(id => [id, r.res[id] ? 'ok' : 'broken'])) });
   },
 
   'rerun-bot'(ex) {
@@ -286,7 +292,7 @@ const commands = {
     const text = readAnswers('ex2'), rubric = answerSection(text, 'My rubric');
     if (!rubric) return out(`No rubric yet: write it under "My rubric" in ${ANSWERS.ex2}.`);
     const labels = answerTable(text, 'D'), n = Object.values(labels).filter(c => verdict(c[0])).length;
-    if (n < 24) out(`Label first: you've labelled ${n} of 24 replies in ${ANSWERS.ex2}. The judge can't be scored without them.\n`);
+    if (n < KEYS.ex2_visible.length) out(`Label first: you've labelled ${n} of ${KEYS.ex2_visible.length} replies in ${ANSWERS.ex2}. The judge can't be scored without them.\n`);
     const target = which === 'mine' ? 'evals/judge-mine.csv' : 'evals/judge.csv';
     save(`ex2-judge-${which}`, judgeBrief('ex2', which, rubric, `${ANSWERS.ex2} (My rubric)`, target, 'ex2-score', false));
   },
@@ -296,19 +302,26 @@ const commands = {
     const judge = readCsv('evals/judge.csv');
     if (!labels.length) return out(`No labels yet: fill in "My labels" in ${ANSWERS.ex2} first.`);
     if (!judge) return out('Missing evals/judge.csv: run "lab ex2-judge" first.');
-    const mine = Object.fromEntries(labels.map(r => [normId(r.id), r.verdict]));
-    const rows = judge.map(r => ({ id: normId(r.id), judge: r.verdict, me: mine[normId(r.id)] })).filter(r => r.me);
-    const fails = rows.filter(r => isFail(r.me)), passes = rows.filter(r => !isFail(r.me));
-    const tp = fails.filter(r => isFail(r.judge)).length, tn = passes.filter(r => !isFail(r.judge)).length;
-    out(`Judge vs your labels, on ${rows.length} rows it hadn't seen as examples:`);
-    out(`  Caught ${tp} of your ${fails.length} fails.   (true positive rate)`);
-    out(`  Correctly passed ${tn} of your ${passes.length} passes.   (true negative rate)`);
-    const dis = rows.filter(r => isFail(r.me) !== isFail(r.judge));
-    if (dis.length) out(`  Disagreements: ${dis.map(r => r.id).join(', ')}. Open each one, then tighten the grey-zone sentence in your rubric.`);
-    if (rows.length < 60) out(`  Caveat: ${rows.length} rows is a demo. Hamel: below 60 examples "the confidence intervals are often too wide".`);
-    const ref = new Set(KEYS.ex2_reference_fails);
-    const differ = Object.keys(mine).filter(id => MSG[id] && isFail(mine[id]) !== ref.has(id));
-    out(`\nYour labels vs the facilitator's: you differ on ${differ.length} of ${Object.keys(mine).length}${differ.length ? ` (${differ.join(', ')})` : ''}. Compare with your table: who's right is a conversation, not a key.`);
+    const seen = new Set(KEYS.ex2_visible), ref = new Set(KEYS.ex2_reference_fails);
+    const mine = Object.fromEntries(labels.map(r => [r.id, r.verdict]));
+    const judged = judge.map(r => ({ id: normId(r.id), judge: r.verdict }));
+    const score = rows => {
+      const fails = rows.filter(r => r.fail), passes = rows.filter(r => !r.fail);
+      return { fails: fails.length, passes: passes.length, tp: fails.filter(r => isFail(r.judge)).length, tn: passes.filter(r => !isFail(r.judge)).length,
+               dis: rows.filter(r => r.fail !== isFail(r.judge)).map(r => r.id) };
+    };
+    const a = score(judged.filter(r => seen.has(r.id) && mine[r.id]).map(r => ({ ...r, fail: mine[r.id] === 'fail' })));
+    out(`On the replies you labelled (minus your rubric's examples), judge vs YOUR labels:`);
+    out(`  Caught ${a.tp} of your ${a.fails} fails.   (true positive rate)`);
+    out(`  Kept ${a.tn} of your ${a.passes} passes.   (true negative rate)`);
+    if (a.dis.length) out(`  Disagreements: ${a.dis.join(', ')}. Open each one, then sharpen the grey-zone sentence in your rubric.`);
+    const b = score(judged.filter(r => !seen.has(r.id)).map(r => ({ ...r, fail: ref.has(r.id) })));
+    out(`\nOn the ${b.fails + b.passes} replies you haven't read, judge vs the facilitator's labels:`);
+    out(`  Caught ${b.tp} of ${b.fails} fails. Kept ${b.tn} of ${b.passes} passes.`);
+    if (b.dis.length) out(`  Disagreements: ${b.dis.join(', ')}. These are the test: your rubric never saw them.`);
+    out(`  Caveat: ${a.fails + a.passes + b.fails + b.passes} rows is a demo. Hamel: below 60 examples "the confidence intervals are often too wide".`);
+    const differ = Object.keys(mine).filter(id => seen.has(id) && (mine[id] === 'fail') !== ref.has(id));
+    out(`\nYour labels vs the facilitator's: you differ on ${differ.length} of ${Object.keys(mine).length}${differ.length ? ` (${differ.join(', ')})` : ''}. Who's right is a conversation, not a key.`);
     const after = readCsv('evals/judge-mine.csv');
     let rate = null;
     if (after) {
@@ -316,14 +329,14 @@ const commands = {
       const ch = changed(readJsonl('logs/ex2/v1.jsonl'), afterLog('ex2').rows);
       out(`\nAfter your bot fix: ${ch.length} replies changed, and the judge passes ${rate}.`);
     }
-    save('ex2-score', { rows: rows.length, tp, fails: fails.length, tn, passes: passes.length, disagreements: dis.map(r => r.id), differFromFacilitator: differ, passRateAfterFix: rate });
+    save('ex2-score', { yours: a, unseen: b, differFromFacilitator: differ, passRateAfterFix: rate });
   },
 
   'ex3-piles'() {
     const notes = Object.entries(answerTable(readAnswers('ex3'), 'M')).filter(([, c]) => (c[0] || c[1] || '').trim()).map(([id, c]) => ({ id, note: c[0] || '', group: c[1] || '' }));
     if (!notes.length) return out(`No notes yet: fill in "My notes" in ${ANSWERS.ex3}: the first thing that went wrong in each row, or "fine".`);
     const g = {}; for (const n of notes) { const k = (n.group || n.note || '?').toLowerCase(); g[k] = (g[k] || 0) + 1; }
-    out(`Groups by count (${notes.length} of 40 rows noted):`); for (const [k, v] of Object.entries(g).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1))) out(`  ${String(v).padStart(3)}  ${k}`);
+    out(`Groups by count (${notes.length} of ${KEYS.ex3_visible.length} rows noted):`); for (const [k, v] of Object.entries(g).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1))) out(`  ${String(v).padStart(3)}  ${k}`);
     out('\nFailure rate by dimension:');
     const byDim = {};
     for (const dim of ['who', 'what', 'mood']) {
@@ -354,6 +367,11 @@ const commands = {
     out(`  Correctly passed ${tn} of ${passes.length} other replies (including refunds the policy does allow).`);
     for (const r of fails.filter(r => !r.fail)) out(`  Missed ${r.id}: open it.`);
     for (const r of passes.filter(r => r.fail)) out(`  False alarm on ${r.id}: open it.`);
+    const failed = rows.filter(r => r.fail).map(r => r.id);
+    out(`\nOn all ${rows.length} replies, your judge fails ${failed.length}. You read ${KEYS.ex3_visible.length}: that's the size of the problem.`);
+    const byMood = {};
+    for (const r of rows) { const m = MSG[r.id]?.mood; if (!m) continue; byMood[m] ||= [0, 0]; byMood[m][1]++; if (r.fail) byMood[m][0]++; }
+    out('  Its fails by mood: ' + Object.entries(byMood).map(([k, [f, n]]) => `${k} ${f}/${n}`).join(' · '));
     const after = readCsv('evals/refund-judge-mine.csv');
     if (after) { const f = after.filter(r => isFail(r.verdict)).length; out(`\nAfter your bot fix: the judge fails ${f} of ${after.length} replies.`); }
     out('\nYour empathy judge (evals/judge.csv) is untouched: the new judge adds coverage without changing the old one.');

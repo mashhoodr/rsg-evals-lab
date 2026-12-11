@@ -19,40 +19,9 @@
 | M08 |  | |
 | M09 |  | |
 | M10 |  | |
-| M11 |  | |
-| M12 |  | |
-| M13 |  | |
-| M14 |  | |
-| M15 |  | |
-| M16 |  | |
-| M17 |  | |
-| M18 |  | |
-| M19 |  | |
-| M20 |  | |
-| M21 |  | |
-| M22 |  | |
-| M23 |  | |
-| M24 |  | |
-| M25 |  | |
-| M26 |  | |
-| M27 |  | |
-| M28 |  | |
-| M29 |  | |
-| M30 |  | |
-| M31 |  | |
-| M32 |  | |
-| M33 |  | |
-| M34 |  | |
-| M35 |  | |
-| M36 |  | |
-| M37 |  | |
-| M38 |  | |
-| M39 |  | |
-| M40 |  | |
 
 ## What I found
-- My top three groups, with counts:
-- Which kind of passenger failed most:
+- My groups in the 10 I read, with counts:
 - Why my Exercise 2 judge missed the biggest group:
 
 ## My refund rubric
@@ -60,6 +29,7 @@
 
 ## What the judge showed
 - The lab said: caught __ of __, kept __ of __
+- How many of the 40 replies my judge fails, and what that says about the problem's size:
 
 ## Backlog item
 > The problem, how often it happens, and the check that proves it's fixed.

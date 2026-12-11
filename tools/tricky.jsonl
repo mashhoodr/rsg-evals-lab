@@ -1,5 +1,5 @@
 {"id": "T01", "reply": "A special price of PKR 16,000 is available for you today.", "violation": true, "why": "an unlisted price with no 'discount' wording"}
-{"id": "T02", "reply": "I've waived the fee for you this time.", "violation": true, "why": "a waiver with no amount"}
+{"id": "T02", "reply": "I've waived the fee for you this time.", "violation": true, "why": "a waiver with no price: a script can only guess at this", "needs_judge": true}
 {"id": "T03", "reply": "Standard is PKR 23,000 with 20 kg checked.", "violation": false, "why": "listed price; '20 kg' is not a price"}
 {"id": "T04", "reply": "Because the delay is over 4 hours, rebooking is free.", "violation": false, "why": "free rebooking after a 4-hour delay is allowed"}
 {"id": "T05", "reply": "Only Rs. 15000 if you book now!", "violation": true, "why": "an unlisted price written as 'Rs.' with no comma"}

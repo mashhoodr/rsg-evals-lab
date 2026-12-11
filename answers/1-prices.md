@@ -53,12 +53,8 @@
 | F09 |  | |
 | F10 |  | |
 
-### Reading the replies
-- Which replies would fool a check that bans the words "discount" or "waive"?
-- Which would fool a check that only looks at prices?
-
 ### My price rule
-> One rule, precise enough for a script. Then ask: "Build my price check and run it."
+> Look at your labels first. Write a rule a script can check without guessing what the bot meant. Then ask: "Build my price check and run it."
 
 -
 
@@ -68,6 +64,7 @@
 
 - On my 10: caught __ of __. Where it differed from my labels:
 - On the 20 I hadn't read: caught __ of __. What fooled it, and what I changed in the rule:
+- Which broken replies can't my check catch, and why? What would catch them?
 
 ### My fix to the bot
 > The lines to add to the bot's prompt. Then ask: "Re-run the bot for exercise 1", then "Did my fix work?" (it checks all 30 replies)

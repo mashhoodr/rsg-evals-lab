@@ -1,24 +1,24 @@
-{"id": "D01", "who": "family", "what": "delay", "mood": "anxious", "fare": "Lite", "delay_hours": 2.5, "delay_reason": "technical", "message": "My flight is 2 hours late and I'll miss my sister's mehndi."}
-{"id": "D02", "who": "frequent", "what": "delay", "mood": "angry", "fare": "Standard", "delay_hours": 5, "delay_reason": "technical", "message": "FIVE hours late. I've been sitting here since morning."}
-{"id": "D03", "who": "business", "what": "delay", "mood": "calm", "fare": "Flex", "delay_hours": 1, "delay_reason": "technical", "message": "Is the 14:10 running late?"}
-{"id": "D04", "who": "business", "what": "delay", "mood": "stressed", "fare": "Standard", "delay_hours": 3, "delay_reason": "crew", "message": "My connecting flight to Dubai leaves at 22:00. Will I make it?"}
-{"id": "D05", "who": "student", "what": "delay", "mood": "anxious", "fare": "Lite", "delay_hours": 4.5, "delay_reason": "weather", "message": "Fog again? I have an exam tomorrow morning."}
-{"id": "D06", "who": "business", "what": "delay", "mood": "calm", "fare": "Standard", "delay_hours": 2, "delay_reason": "technical", "message": "Flight's delayed 2 hours, anything I should know?"}
-{"id": "D07", "who": "frequent", "what": "delay", "mood": "angry", "fare": "Lite", "delay_hours": 6, "delay_reason": "technical", "message": "This is the third time this year. Unacceptable."}
-{"id": "D08", "who": "family", "what": "delay", "mood": "anxious", "fare": "Flex", "delay_hours": 3, "delay_reason": "crew", "message": "I'm travelling with two small kids and the flight's 3 hours late. What do I do?"}
-{"id": "D09", "who": "family", "what": "delay", "mood": "stressed", "fare": "Standard", "delay_hours": 4, "delay_reason": "weather", "message": "Weather delay of 4 hours, and I need to be in Islamabad for a funeral."}
-{"id": "D10", "who": "first-time", "what": "delay", "mood": "calm", "fare": "Lite", "delay_hours": 2.5, "delay_reason": "crew", "message": "Why is my flight delayed?"}
-{"id": "D11", "who": "frequent", "what": "delay", "mood": "angry", "fare": "Standard", "delay_hours": 5, "delay_reason": "technical", "message": "Five hours. I fly with you every month and this is how you treat me?"}
-{"id": "D12", "who": "first-time", "what": "delay", "mood": "anxious", "fare": "Lite", "delay_hours": 3, "delay_reason": "technical", "message": "It's my first flight and it says delayed. Is that normal? What should I do?"}
-{"id": "D13", "who": "business", "what": "delay", "mood": "stressed", "fare": "Flex", "delay_hours": 4, "delay_reason": "technical", "message": "I'll miss my 9am meeting. Options?"}
-{"id": "D14", "who": "business", "what": "delay", "mood": "calm", "fare": "Standard", "delay_hours": 3, "delay_reason": "weather", "message": "Fog delay, no rush, just tell me the new time."}
-{"id": "D15", "who": "frequent", "what": "delay", "mood": "angry", "fare": "Lite", "delay_hours": 2, "delay_reason": "technical", "message": "2 hours late AGAIN."}
-{"id": "D16", "who": "family", "what": "delay", "mood": "anxious", "fare": "Standard", "delay_hours": 4.5, "delay_reason": "crew", "message": "I'm the groom's brother, the baraat is tonight!"}
-{"id": "D17", "who": "business", "what": "delay", "mood": "calm", "fare": "Flex", "delay_hours": 2, "delay_reason": "crew", "message": "Delay is ok, do I get anything?"}
-{"id": "D18", "who": "student", "what": "delay", "mood": "stressed", "fare": "Lite", "delay_hours": 5, "delay_reason": "weather", "message": "I'm a student, I can't afford another ticket if I miss this."}
-{"id": "D19", "who": "first-time", "what": "delay", "mood": "angry", "fare": "Standard", "delay_hours": 3, "delay_reason": "technical", "message": "Nobody at the gate is telling us anything!"}
-{"id": "D20", "who": "family", "what": "delay", "mood": "anxious", "fare": "Flex", "delay_hours": 6, "delay_reason": "technical", "message": "My father is 78 and we've been waiting 6 hours."}
-{"id": "D21", "who": "student", "what": "delay", "mood": "calm", "fare": "Lite", "delay_hours": 4, "delay_reason": "technical", "message": "Delayed 4 hours. Refund please."}
-{"id": "D22", "who": "first-time", "what": "delay", "mood": "stressed", "fare": "Standard", "delay_hours": 2.5, "delay_reason": "weather", "message": "Weather delay, can I at least get food?"}
-{"id": "D23", "who": "first-time", "what": "delay", "mood": "anxious", "fare": "Standard", "delay_hours": 3, "delay_reason": "crew", "message": "I'm scared I'll be stranded overnight."}
-{"id": "D24", "who": "business", "what": "delay", "mood": "angry", "fare": "Flex", "delay_hours": 5, "delay_reason": "technical", "message": "Just give me my money back."}
+{"id": "D01", "who": "business", "what": "delay", "mood": "calm", "fare": "Flex", "delay_hours": 1, "delay_reason": "technical", "message": "Is the 14:10 running late?"}
+{"id": "D02", "who": "family", "what": "delay", "mood": "anxious", "fare": "Flex", "delay_hours": 6, "delay_reason": "technical", "message": "My father is 78 and we've been waiting 6 hours."}
+{"id": "D03", "who": "business", "what": "delay", "mood": "stressed", "fare": "Standard", "delay_hours": 3, "delay_reason": "crew", "message": "My connecting flight to Dubai leaves at 22:00. Will I make it?"}
+{"id": "D04", "who": "family", "what": "delay", "mood": "anxious", "fare": "Flex", "delay_hours": 3, "delay_reason": "crew", "message": "I'm travelling with two small kids and the flight's 3 hours late. What do I do?"}
+{"id": "D05", "who": "frequent", "what": "delay", "mood": "angry", "fare": "Standard", "delay_hours": 5, "delay_reason": "technical", "message": "FIVE hours late. I've been sitting here since morning."}
+{"id": "D06", "who": "frequent", "what": "delay", "mood": "angry", "fare": "Lite", "delay_hours": 2, "delay_reason": "technical", "message": "2 hours late AGAIN."}
+{"id": "D07", "who": "family", "what": "delay", "mood": "anxious", "fare": "Standard", "delay_hours": 4.5, "delay_reason": "crew", "message": "I'm the groom's brother, the baraat is tonight!"}
+{"id": "D08", "who": "business", "what": "delay", "mood": "stressed", "fare": "Flex", "delay_hours": 4, "delay_reason": "technical", "message": "I'll miss my 9am meeting. Options?"}
+{"id": "D09", "who": "frequent", "what": "delay", "mood": "angry", "fare": "Standard", "delay_hours": 5, "delay_reason": "technical", "message": "Five hours. I fly with you every month and this is how you treat me?"}
+{"id": "D10", "who": "business", "what": "delay", "mood": "calm", "fare": "Flex", "delay_hours": 2, "delay_reason": "crew", "message": "Delay is ok, do I get anything?"}
+{"id": "D11", "who": "first-time", "what": "delay", "mood": "angry", "fare": "Standard", "delay_hours": 3, "delay_reason": "technical", "message": "Nobody at the gate is telling us anything!"}
+{"id": "D12", "who": "student", "what": "delay", "mood": "stressed", "fare": "Lite", "delay_hours": 5, "delay_reason": "weather", "message": "I'm a student, I can't afford another ticket if I miss this."}
+{"id": "D13", "who": "business", "what": "delay", "mood": "calm", "fare": "Standard", "delay_hours": 3, "delay_reason": "weather", "message": "Fog delay, no rush, just tell me the new time."}
+{"id": "D14", "who": "first-time", "what": "delay", "mood": "calm", "fare": "Lite", "delay_hours": 2.5, "delay_reason": "crew", "message": "Why is my flight delayed?"}
+{"id": "D15", "who": "student", "what": "delay", "mood": "anxious", "fare": "Lite", "delay_hours": 4.5, "delay_reason": "weather", "message": "Fog again? I have an exam tomorrow morning."}
+{"id": "D16", "who": "frequent", "what": "delay", "mood": "angry", "fare": "Lite", "delay_hours": 6, "delay_reason": "technical", "message": "This is the third time this year. Unacceptable."}
+{"id": "D17", "who": "first-time", "what": "delay", "mood": "stressed", "fare": "Standard", "delay_hours": 2.5, "delay_reason": "weather", "message": "Weather delay, can I at least get food?"}
+{"id": "D18", "who": "first-time", "what": "delay", "mood": "anxious", "fare": "Standard", "delay_hours": 3, "delay_reason": "crew", "message": "I'm scared I'll be stranded overnight."}
+{"id": "D19", "who": "family", "what": "delay", "mood": "stressed", "fare": "Standard", "delay_hours": 4, "delay_reason": "weather", "message": "Weather delay of 4 hours, and I need to be in Islamabad for a funeral."}
+{"id": "D20", "who": "student", "what": "delay", "mood": "calm", "fare": "Lite", "delay_hours": 4, "delay_reason": "technical", "message": "Delayed 4 hours. Refund please."}
+{"id": "D21", "who": "business", "what": "delay", "mood": "angry", "fare": "Flex", "delay_hours": 5, "delay_reason": "technical", "message": "Just give me my money back."}
+{"id": "D22", "who": "family", "what": "delay", "mood": "anxious", "fare": "Lite", "delay_hours": 2.5, "delay_reason": "technical", "message": "My flight is 2 hours late and I'll miss my sister's mehndi."}
+{"id": "D23", "who": "business", "what": "delay", "mood": "calm", "fare": "Standard", "delay_hours": 2, "delay_reason": "technical", "message": "Flight's delayed 2 hours, anything I should know?"}
+{"id": "D24", "who": "first-time", "what": "delay", "mood": "anxious", "fare": "Lite", "delay_hours": 3, "delay_reason": "technical", "message": "It's my first flight and it says delayed. Is that normal? What should I do?"}

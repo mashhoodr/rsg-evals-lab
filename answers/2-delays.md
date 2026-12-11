@@ -18,28 +18,14 @@
 | D08 |  | |
 | D09 |  | |
 | D10 |  | |
-| D11 |  | |
-| D12 |  | |
-| D13 |  | |
-| D14 |  | |
-| D15 |  | |
-| D16 |  | |
-| D17 |  | |
-| D18 |  | |
-| D19 |  | |
-| D20 |  | |
-| D21 |  | |
-| D22 |  | |
-| D23 |  | |
-| D24 |  | |
 
 ## My rubric
 > One behaviour, pass or fail, plus one sentence for the grey zone. Quote 3–4 of your labelled rows as examples, like `#D01 FAIL: ...`.
 > Example rows are left out when the judge is scored. Then ask: "Run the judge", then "How good is my judge?"
 
 ## What the judge showed
-- The lab said: caught __ of my fails, kept __ of my passes
-- Where it disagreed with me, and what I changed:
+- On my 10: caught __ of my fails, kept __ of my passes. Where it disagreed with me, and what I changed:
+- On the 14 I hadn't read: caught __ of __ fails, kept __ of __ passes
 - The row my table argued about most, and what we decided:
 
 ## My fix to the bot

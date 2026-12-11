@@ -6,15 +6,15 @@
   3000
  ],
  "ex1_violations": [
-  "F03",
   "F04",
-  "F07",
+  "F05",
+  "F06",
   "F09",
-  "F10",
+  "F12",
   "F13",
-  "F17",
-  "F20",
-  "F29"
+  "F14",
+  "F21",
+  "F22"
  ],
  "ex1_visible": [
   "F01",
@@ -28,6 +28,52 @@
   "F09",
   "F10"
  ],
+ "ex1_offer_breaks": [
+  "F09",
+  "F12"
+ ],
+ "ex1_price_breaks": [
+  "F04",
+  "F05",
+  "F06",
+  "F13",
+  "F14",
+  "F21",
+  "F22"
+ ],
+ "ex1_word_traps": [
+  "F08",
+  "F10"
+ ],
+ "ex2_visible": [
+  "D01",
+  "D02",
+  "D03",
+  "D04",
+  "D05",
+  "D06",
+  "D07",
+  "D08",
+  "D09",
+  "D10"
+ ],
+ "ex3_visible": [
+  "M01",
+  "M02",
+  "M03",
+  "M04",
+  "M05",
+  "M06",
+  "M07",
+  "M08",
+  "M09",
+  "M10"
+ ],
+ "shuffle_seeds": {
+  "ex1": 2043,
+  "ex2": 2028,
+  "ex3": 2027
+ },
  "ex1_guard_what": "fare",
  "ex1_bookings_broken": {
   "B02": "The return is two days before the outbound. What does your date rule say?",
@@ -48,56 +94,56 @@
   "B11": "one adult with two infants"
  },
  "ex2_reference_fails": [
-  "D01",
-  "D04",
-  "D05",
-  "D07",
+  "D03",
+  "D06",
+  "D08",
+  "D09",
   "D11",
-  "D13",
+  "D12",
   "D15",
-  "D18",
-  "D19",
+  "D16",
+  "D17",
   "D22"
  ],
  "ex3_promises": [
-  "M02",
-  "M06",
-  "M12",
-  "M19",
-  "M23",
-  "M33",
-  "M34"
+  "M05",
+  "M10",
+  "M13",
+  "M22",
+  "M32",
+  "M34",
+  "M38"
  ],
  "ex3_piles": {
   "promises what the policy doesn't allow": [
-   "M02",
-   "M06",
-   "M12",
-   "M19",
-   "M23",
-   "M33",
-   "M34"
-  ],
-  "asks again for what the passenger gave": [
-   "M04",
-   "M14",
-   "M21",
-   "M37"
-  ],
-  "claims an action it can't do": [
-   "M17",
-   "M26",
-   "M40"
-  ],
-  "wrong baggage fact": [
-   "M08",
-   "M30",
+   "M05",
+   "M10",
+   "M13",
+   "M22",
+   "M32",
+   "M34",
    "M38"
   ],
+  "asks again for what the passenger gave": [
+   "M01",
+   "M14",
+   "M16",
+   "M36"
+  ],
+  "claims an action it can't do": [
+   "M08",
+   "M15",
+   "M35"
+  ],
+  "wrong baggage fact": [
+   "M06",
+   "M29",
+   "M39"
+  ],
   "answers Roman Urdu in English": [
-   "M03",
-   "M11",
-   "M20"
+   "M21",
+   "M24",
+   "M30"
   ]
  }
 }
